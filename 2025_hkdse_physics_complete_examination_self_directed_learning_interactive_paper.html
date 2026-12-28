@@ -1,0 +1,2942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2025 HKDSE Physics Complete Examination — Self-Directed Learning Interactive Paper (Papers 1A, 1B & 2C)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+    padding-bottom: 130px;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .katex { font-size: 1.03em; }
+  .question-card {
+    transition: all 0.22s ease;
+    border: 1px solid #e2e8f0;
+  }
+  .question-card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
+  }
+  .mc-option {
+    transition: all 0.16s ease;
+    cursor: pointer;
+  }
+  .mc-option:hover:not(.locked) {
+    background-color: #f1f5f9;
+    border-color: #6366f1;
+  }
+  .mc-option.selected {
+    background-color: #eef2ff;
+    border-color: #4f46e5;
+    box-shadow: inset 0 0 0 1px #4f46e5;
+  }
+  .mc-option.correct {
+    background-color: #ecfdf5 !important;
+    border-color: #10b981 !important;
+    box-shadow: inset 0 0 0 1px #10b981;
+  }
+  .mc-option.incorrect {
+    background-color: #fef2f2 !important;
+    border-color: #ef4444 !important;
+    box-shadow: inset 0 0 0 1px #ef4444;
+  }
+  .blank-input {
+    border-bottom: 2px solid #94a3b8;
+    background-color: #f8fafc;
+    padding: 4px 10px;
+    border-radius: 6px 6px 0 0;
+    font-weight: 600;
+    color: #1e293b;
+    transition: all 0.18s ease;
+    min-width: 115px;
+  }
+  .blank-input:focus {
+    outline: none;
+    border-bottom-color: #4f46e5;
+    background-color: #eef2ff;
+  }
+  .blank-input.correct-field {
+    border-bottom-color: #10b981;
+    background-color: #ecfdf5;
+    color: #065f46;
+  }
+  .blank-input.wrong-field {
+    border-bottom-color: #ef4444;
+    background-color: #fef2f2;
+    color: #991b1b;
+  }
+  .diagram-box svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* Custom Print Styles */
+  @media print {
+    body {
+      background: #ffffff !important;
+      color: #000000 !important;
+      padding-bottom: 0 !important;
+      font-size: 11pt;
+    }
+    .no-print {
+      display: none !important;
+    }
+    .print-only {
+      display: block !important;
+    }
+    .question-card {
+      break-inside: avoid;
+      box-shadow: none !important;
+      border: 1px solid #cbd5e1 !important;
+      margin-bottom: 14px !important;
+    }
+    #printable-worksheet-section {
+      display: block !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+    }
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+  }
+</style>
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Sticky Top Navigation & Control Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Title & Exam Badge -->
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-700 text-white flex items-center justify-center font-extrabold text-lg shadow-sm shrink-0">
+            25
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight">
+                2025 HKDSE Physics Complete Examination — Self-Directed Learning Interactive Paper (Papers 1A, 1B &amp; 2C)
+              </h1>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Paper 1A MC (Q1–Q33) • Paper 1B Conventional (Q1–Q12) • Paper 2 Sec C Energy (Q.3.1–Q.3.8 &amp; Q.3) • Consolidated Printable Worksheet
+            </p>
+          </div>
+        </div>
+
+        <!-- Score, Timer, Randomize & Print Controls -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <!-- Timer -->
+          <div id="timer-box" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700" title="2-minute per-question pacing timer; hints auto-unlock at 01:00">
+            <span class="text-indigo-600">⏱</span>
+            <span id="timer-display" class="mono font-bold text-slate-900">02:00</span>
+            <button onclick="toggleTimer()" id="timer-toggle-btn" class="ml-1 text-[11px] px-1.5 py-0.5 rounded bg-white border border-slate-300 hover:bg-slate-50 text-slate-700">Pause</button>
+            <button onclick="resetTimer()" class="text-[11px] px-1.5 py-0.5 rounded bg-white border border-slate-300 hover:bg-slate-50 text-slate-700">Reset</button>
+          </div>
+
+          <!-- Score & Best Score -->
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs">
+            <span class="font-semibold text-emerald-800">Score: <strong id="current-score" class="mono text-emerald-950">0</strong>/<span id="max-score" class="mono">135</span></span>
+            <span class="text-emerald-300">|</span>
+            <span class="font-semibold text-amber-700">Best: <strong id="best-score" class="mono">0</strong></span>
+          </div>
+
+          <!-- View Mode Toggle -->
+          <button onclick="toggleViewMode()" id="view-mode-btn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold shadow-sm transition">
+            Single Q View
+          </button>
+
+          <!-- Reset & Randomize -->
+          <button onclick="randomizePaper()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1" title="Randomize numerical parameters in Paper 1B & 2C structured questions">
+            <span>↻</span> Reset &amp; Randomize
+          </button>
+
+          <!-- Print Worksheet -->
+          <button onclick="openPrintWorksheet()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1">
+            <span>🖨</span> Print Worksheet / PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Section Filter Tabs -->
+      <div class="flex items-center gap-1.5 overflow-x-auto pt-2.5 mt-2 border-t border-slate-100 pb-0.5">
+        <button onclick="setSectionFilter('all')" id="tab-all" class="sec-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white whitespace-nowrap transition">
+          All Sections (54 Qs)
+        </button>
+        <button onclick="setSectionFilter('1A')" id="tab-1A" class="sec-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">
+          Paper 1A: MC (Q1–Q33)
+        </button>
+        <button onclick="setSectionFilter('1B')" id="tab-1B" class="sec-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">
+          Paper 1B: Conventional (Q1–Q12)
+        </button>
+        <button onclick="setSectionFilter('2C')" id="tab-2C" class="sec-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition">
+          Paper 2: Sec C Energy (Q.3.1–Q.3.8 &amp; Q.3)
+        </button>
+        <button onclick="setSectionFilter('worksheet')" id="tab-worksheet" class="sec-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 whitespace-nowrap transition">
+          Part IV: Printable Worksheet
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notification Toast Banner -->
+  <div id="toast-banner" class="fixed top-24 right-5 z-50 hidden max-w-sm bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-xl border border-slate-700 transition-all no-print"></div>
+
+  <!-- Single Question Navigator Bar (Hidden in All-Questions Mode) -->
+  <div id="single-nav-bar" class="hidden max-w-5xl mx-auto px-4 sm:px-6 pt-5 no-print">
+    <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+      <button onclick="stepSingleQuestion(-1)" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+        ← Previous
+      </button>
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-semibold text-slate-500">Jump to Question:</span>
+        <select id="single-q-select" onchange="jumpToSingleQuestion(this.value)" class="text-xs font-bold bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-800 focus:outline-none focus:border-indigo-500"></select>
+        <span id="single-q-counter" class="text-xs mono text-slate-500 font-semibold">1 / 54</span>
+      </div>
+      <button onclick="stepSingleQuestion(1)" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+        Next →
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Exam Content Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-8">
+    <!-- Data & Formulae Reference Collapsible Card -->
+    <details class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden no-print">
+      <summary class="px-5 py-3.5 cursor-pointer font-bold text-sm text-slate-800 flex items-center justify-between hover:bg-slate-50 select-none">
+        <span class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 text-xs font-extrabold">HKEAA</span>
+          2025 HKDSE Physics Data, Formulae &amp; Relationships Sheet
+        </span>
+        <span class="text-xs text-slate-400 font-medium">Click to expand / collapse</span>
+      </summary>
+      <div class="p-5 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-700 bg-slate-50/50">
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-1.5">
+          <h4 class="font-bold text-slate-900 uppercase tracking-wider text-[11px] text-indigo-700">Physical Constants</h4>
+          <p>• Molar gas constant: $R = 8.31\text{ J mol}^{-1}\text{ K}^{-1}$</p>
+          <p>• Avogadro constant: $N_A = 6.02 \times 10^{23}\text{ mol}^{-1}$</p>
+          <p>• Acceleration due to gravity: $g = 9.81\text{ m s}^{-2}$</p>
+          <p>• Universal gravitational constant: $G = 6.67 \times 10^{-11}\text{ N m}^2\text{ kg}^{-2}$</p>
+          <p>• Speed of light in vacuum: $c = 3.00 \times 10^8\text{ m s}^{-1}$</p>
+          <p>• Charge of electron: $q_e = 1.60 \times 10^{-19}\text{ C}$</p>
+          <p>• Permittivity of free space: $\varepsilon_0 = 8.85 \times 10^{-12}\text{ C}^2\text{ N}^{-1}\text{ m}^{-2}$</p>
+          <p>• Atomic mass unit: $1\text{ u} = 1.661 \times 10^{-27}\text{ kg} \equiv 931\text{ MeV}$</p>
+        </div>
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-1.5">
+          <h4 class="font-bold text-slate-900 uppercase tracking-wider text-[11px] text-indigo-700">Key Formulae (Papers 1 &amp; 2C)</h4>
+          <p>• Heat &amp; Gases: $E = mc\Delta T$, $E = l\Delta m$, $pV = nRT = \frac{1}{3}Nm\overline{c^2}$, $E_K = \frac{3RT}{2N_A}$</p>
+          <p>• Mechanics: $v = u + at$, $s = ut + \frac{1}{2}at^2$, $v^2 = u^2 + 2as$, $a = \frac{v^2}{r} = \omega^2 r$, $F = \frac{Gm_1 m_2}{r^2}$</p>
+          <p>• Waves &amp; Optics: $\Delta y = \frac{\lambda D}{a}$, $d\sin\theta = n\lambda$, $\frac{1}{u} + \frac{1}{v} = \frac{1}{f}$</p>
+          <p>• E&amp;M: $E = \frac{Q}{4\pi\varepsilon_0 r^2}$, $R = \frac{\rho l}{A}$, $P = IV = I^2R$, $\varepsilon = N\frac{\Delta\Phi}{\Delta t}$</p>
+          <p>• Radioactivity &amp; Energy: $N = N_0 e^{-kt}$, $t_{1/2} = \frac{\ln 2}{k}$, $\Delta E = \Delta m c^2$, $E = \frac{\Phi}{A}$, $U = \frac{\kappa}{d}$, $P = \frac{1}{2}\rho A v^3$</p>
+        </div>
+      </div>
+    </details>
+
+    <!-- Dynamic Questions Feed -->
+    <div id="questions-container" class="space-y-6"></div>
+
+    <!-- Part IV: Consolidated Printable Student Worksheet & Separated Concise Answer Key -->
+    <section id="printable-worksheet-section" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 uppercase tracking-wide mb-1">Part IV • Consolidated Printable Edition</span>
+          <h2 class="text-xl font-extrabold text-slate-900">2025 HKDSE Physics Complete Examination — Student Worksheet</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Includes all 33 Paper 1A MC items, 12 Paper 1B Structured Questions, and Paper 2 Section C (Energy) with a separated Answer Key at the end.</p>
+        </div>
+        <button onclick="window.print()" class="no-print px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition self-start sm:self-auto">
+          🖨 Print / Save PDF
+        </button>
+      </div>
+
+      <!-- Student Info Header for Print -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+        <div><span class="font-bold text-slate-700">Student Name:</span> ________________________</div>
+        <div><span class="font-bold text-slate-700">Class / No.:</span> ______________</div>
+        <div><span class="font-bold text-slate-700">Date / Score:</span> __________ / 135</div>
+      </div>
+
+      <!-- Worksheet Body Rendered via JS -->
+      <div id="worksheet-body" class="space-y-6"></div>
+
+      <!-- Separated Concise Answer Key (Starts on New Page When Printed) -->
+      <div id="worksheet-answer-key" class="page-break pt-6 border-t-2 border-dashed border-slate-300 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 uppercase tracking-wide mb-1">Teacher &amp; Self-Check Reference</span>
+            <h3 class="text-lg font-extrabold text-slate-900">2025 HKDSE Physics — Separated Concise Answer Key &amp; Marking Guide</h3>
+          </div>
+          <button onclick="toggleWorksheetKey()" id="toggle-wk-key-btn" class="no-print px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
+            Hide Answer Key
+          </button>
+        </div>
+        <div id="worksheet-key-content" class="space-y-4 text-xs"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dockable 4-Tab Mathematical & Physics Symbol Keypad -->
+  <div id="symbol-keypad" class="fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-slate-300 shadow-[0_-8px_25px_-5px_rgba(15,23,42,0.12)] no-print transition-transform duration-200">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2">
+      <div class="flex items-center justify-between gap-2 mb-1.5">
+        <div class="flex items-center gap-1 overflow-x-auto">
+          <span class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wider mr-1.5 hidden sm:inline">Symbol Keypad:</span>
+          <button onclick="switchKeypadTab('greek')" id="kp-tab-greek" class="kp-tab px-2.5 py-1 rounded-md text-xs font-bold bg-indigo-600 text-white">Greek &amp; Constants</button>
+          <button onclick="switchKeypadTab('units')" id="kp-tab-units" class="kp-tab px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">SI Units</button>
+          <button onclick="switchKeypadTab('operators')" id="kp-tab-operators" class="kp-tab px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Operators &amp; Powers</button>
+          <button onclick="switchKeypadTab('nuclear')" id="kp-tab-nuclear" class="kp-tab px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Nuclear &amp; Waves</button>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span id="active-field-indicator" class="text-[11px] text-slate-400 hidden md:inline">Click any input box to insert</span>
+          <button onclick="toggleKeypadMinimize()" id="kp-min-btn" class="px-2.5 py-1 rounded-md bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">
+            Minimize ▼
+          </button>
+        </div>
+      </div>
+      <div id="keypad-buttons-grid" class="flex flex-wrap gap-1.5 pb-1"></div>
+    </div>
+  </div>
+
+<script>
+// ============================================================================
+// 1. SVG GEOMETRY HELPER & MATHEMATICALLY EXACT DIAGRAM GENERATORS
+// ============================================================================
+const SVGGeom = {
+  arrow(x1, y1, x2, y2, color = '#1e293b', width = 2, dashed = false) {
+    const angle = Math.atan2(y2 - y1, x2 - x1);
+    const headLen = 7;
+    const ax1 = x2 - headLen * Math.cos(angle - Math.PI / 6);
+    const ay1 = y2 - headLen * Math.sin(angle - Math.PI / 6);
+    const ax2 = x2 - headLen * Math.cos(angle + Math.PI / 6);
+    const ay2 = y2 - headLen * Math.sin(angle + Math.PI / 6);
+    const dashAttr = dashed ? 'stroke-dasharray="4,3"' : '';
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${width}" ${dashAttr} />
+            <polygon points="${x2},${y2} ${ax1.toFixed(1)},${ay1.toFixed(1)} ${ax2.toFixed(1)},${ay2.toFixed(1)}" fill="${color}" />`;
+  },
+  label(x, y, text, size = 12, color = '#0f172a', weight = 'bold', anchor = 'middle') {
+    return `<text x="${x}" y="${y}" font-family="Inter, sans-serif" font-size="${size}" font-weight="${weight}" fill="${color}" text-anchor="${anchor}">${text}</text>`;
+  },
+  grid(x0, y0, cols, rows, dx, dy, subDiv = 1) {
+    let s = '';
+    const w = cols * dx, h = rows * dy;
+    if (subDiv > 1) {
+      const sdx = dx / subDiv, sdy = dy / subDiv;
+      for (let i = 0; i <= cols * subDiv; i++) {
+        s += `<line x1="${x0 + i * sdx}" y1="${y0}" x2="${x0 + i * sdx}" y2="${y0 + h}" stroke="#e2e8f0" stroke-width="0.6" />`;
+      }
+      for (let j = 0; j <= rows * subDiv; j++) {
+        s += `<line x1="${x0}" y1="${y0 + j * sdy}" x2="${x0 + w}" y2="${y0 + j * sdy}" stroke="#e2e8f0" stroke-width="0.6" />`;
+      }
+    }
+    for (let i = 0; i <= cols; i++) {
+      s += `<line x1="${x0 + i * dx}" y1="${y0}" x2="${x0 + i * dx}" y2="${y0 + h}" stroke="#94a3b8" stroke-width="1" />`;
+    }
+    for (let j = 0; j <= rows; j++) {
+      s += `<line x1="${x0}" y1="${y0 + j * dy}" x2="${x0 + w}" y2="${y0 + j * dy}" stroke="#94a3b8" stroke-width="1" />`;
+    }
+    return s;
+  }
+};
+
+function getDiagramSVG(id, p = {}) {
+  switch (id) {
+    // Paper 1A Diagrams
+    case '1A-2':
+      return `<svg viewBox="0 0 460 190" class="w-full max-w-md">
+        <!-- Setup P -->
+        <text x="115" y="18" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">connected to power supply</text>
+        <line x1="50" y1="35" x2="50" y2="175" stroke="#475569" stroke-width="2.5"/>
+        <line x1="35" y1="175" x2="70" y2="175" stroke="#475569" stroke-width="3"/>
+        <line x1="50" y1="68" x2="115" y2="68" stroke="#475569" stroke-width="2"/>
+        <polygon points="85,42 155,42 125,95 125,118 115,118 115,95" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+        <rect x="115" y="34" width="8" height="44" rx="2" fill="#ef4444" stroke="#991b1b" stroke-width="1.2" transform="rotate(15 119 56)"/>
+        <circle cx="105" cy="54" r="5" fill="#bae6fd" stroke="#0369a1"/><circle cx="128" cy="52" r="5" fill="#bae6fd" stroke="#0369a1"/><circle cx="116" cy="65" r="5" fill="#bae6fd" stroke="#0369a1"/>
+        <ellipse cx="120" cy="128" rx="2.5" ry="4" fill="#0284c7"/>
+        <polyline points="92,135 92,175 148,175 148,135" fill="none" stroke="#1e293b" stroke-width="2"/>
+        <rect x="93" y="158" width="54" height="16" fill="#7dd3fc" opacity="0.7"/>
+        ${SVGGeom.label(162, 160, 'P', 13, '#0f172a', 'bold')}
+        ${SVGGeom.label(168, 46, 'heater', 10, '#991b1b', 'bold', 'start')}
+        ${SVGGeom.label(168, 64, 'ice', 10, '#0369a1', 'bold', 'start')}
+        ${SVGGeom.label(168, 84, 'funnel', 10, '#334155', 'bold', 'start')}
+        <!-- Setup Q -->
+        <text x="345" y="18" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="middle">NOT connected to power supply</text>
+        <line x1="280" y1="35" x2="280" y2="175" stroke="#475569" stroke-width="2.5"/>
+        <line x1="265" y1="175" x2="300" y2="175" stroke="#475569" stroke-width="3"/>
+        <line x1="280" y1="68" x2="345" y2="68" stroke="#475569" stroke-width="2"/>
+        <polygon points="315,42 385,42 355,95 355,118 345,118 345,95" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+        <rect x="345" y="34" width="8" height="44" rx="2" fill="#94a3b8" stroke="#475569" stroke-width="1.2" transform="rotate(15 349 56)"/>
+        <circle cx="335" cy="54" r="5" fill="#bae6fd" stroke="#0369a1"/><circle cx="358" cy="52" r="5" fill="#bae6fd" stroke="#0369a1"/><circle cx="346" cy="65" r="5" fill="#bae6fd" stroke="#0369a1"/>
+        <ellipse cx="350" cy="128" rx="2.5" ry="4" fill="#0284c7"/>
+        <polyline points="322,135 322,175 378,175 378,135" fill="none" stroke="#1e293b" stroke-width="2"/>
+        <rect x="323" y="167" width="54" height="7" fill="#7dd3fc" opacity="0.7"/>
+        ${SVGGeom.label(392, 160, 'Q', 13, '#0f172a', 'bold')}
+      </svg>`;
+
+    case '1A-3':
+      return `<svg viewBox="0 0 380 120" class="w-full max-w-sm">
+        <rect x="55" y="20" width="90" height="72" rx="8" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+        ${SVGGeom.label(100, 60, 'CO₂', 15, '#1e293b')}
+        ${SVGGeom.label(100, 108, 'vessel X', 12, '#475569')}
+        <rect x="235" y="20" width="90" height="72" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        ${SVGGeom.label(280, 60, 'O₂', 15, '#1d4ed8')}
+        ${SVGGeom.label(280, 108, 'vessel Y', 12, '#475569')}
+      </svg>`;
+
+    case '1A-4':
+      return `<svg viewBox="0 0 280 205" class="w-full max-w-xs">
+        <polygon points="40,42 185,42 165,22 60,22" fill="#cbd5e1" stroke="#334155" stroke-width="1.8"/>
+        <rect x="55" y="42" width="115" height="145" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+        <rect x="85" y="62" width="55" height="28" fill="#e0f2fe" stroke="#64748b" stroke-width="1.2"/>
+        <rect x="85" y="112" width="55" height="28" fill="#e0f2fe" stroke="#64748b" stroke-width="1.2"/>
+        <line x1="20" y1="187" x2="255" y2="187" stroke="#0f172a" stroke-width="2.5"/>
+        <!-- Height h -->
+        <line x1="32" y1="42" x2="32" y2="187" stroke="#475569" stroke-width="1.3"/>
+        ${SVGGeom.label(20, 118, 'h', 13, '#0f172a')}
+        <!-- Droplets 4, 3, 2, 1 at y = 42 + 145*(k/3)^2 -->
+        <circle cx="195" cy="42" r="3.5" fill="#0284c7"/> ${SVGGeom.label(210, 46, '4', 11, '#0284c7')}
+        <circle cx="195" cy="58" r="3.5" fill="#0284c7"/> ${SVGGeom.label(210, 62, '3', 11, '#0284c7')}
+        <circle cx="195" cy="106" r="3.5" fill="#0284c7"/> ${SVGGeom.label(210, 110, '2', 11, '#0284c7')}
+        <circle cx="195" cy="184" r="3.5" fill="#0284c7"/> ${SVGGeom.label(210, 182, '1', 11, '#0284c7')}
+        <!-- 4.0 m marker -->
+        <line x1="226" y1="106" x2="226" y2="187" stroke="#dc2626" stroke-width="1.3"/>
+        ${SVGGeom.label(252, 150, '4.0 m', 11, '#dc2626')}
+      </svg>`;
+
+    case '1A-5':
+      return `<svg viewBox="0 0 340 135" class="w-full max-w-xs">
+        <line x1="25" y1="110" x2="315" y2="110" stroke="#334155" stroke-width="2.5"/>
+        <rect x="75" y="65" width="75" height="45" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+        <line x1="150" y1="78" x2="245" y2="78" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+        ${SVGGeom.arrow(150, 78, 210, 32, '#dc2626', 2.5)}
+        ${SVGGeom.label(228, 30, '10 N', 12, '#dc2626')}
+        <path d="M 182,78 A 32,32 0 0,0 174,59" fill="none" stroke="#334155" stroke-width="1.3"/>
+        ${SVGGeom.label(198, 68, '60°', 11, '#334155')}
+        ${SVGGeom.label(225, 126, 'rough horizontal surface', 11, '#475569')}
+      </svg>`;
+
+    case '1A-6':
+      return `<svg viewBox="0 0 420 145" class="w-full max-w-md">
+        <!-- Elevator -->
+        <rect x="45" y="45" width="68" height="82" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+        <circle cx="79" cy="68" r="7" fill="#475569"/>
+        <rect x="71" y="76" width="16" height="28" rx="4" fill="#475569"/>
+        <line x1="75" y1="104" x2="75" y2="125" stroke="#475569" stroke-width="3"/>
+        <line x1="83" y1="104" x2="83" y2="125" stroke="#475569" stroke-width="3"/>
+        ${SVGGeom.arrow(79, 45, 79, 12, '#dc2626', 2.5)}
+        ${SVGGeom.label(92, 22, 'T', 13, '#dc2626')}
+        ${SVGGeom.label(148, 65, 'elevator', 11, '#334155')}
+        <!-- v-t graph -->
+        ${SVGGeom.arrow(215, 122, 215, 18, '#0f172a', 1.8)}
+        ${SVGGeom.arrow(215, 122, 400, 122, '#0f172a', 1.8)}
+        ${SVGGeom.label(203, 24, 'v', 12, '#0f172a')}
+        ${SVGGeom.label(205, 134, '0', 11, '#0f172a')}
+        ${SVGGeom.label(405, 126, 't', 12, '#0f172a')}
+        <polyline points="215,122 248,42 350,42 380,122" fill="none" stroke="#2563eb" stroke-width="2.8"/>
+      </svg>`;
+
+    case '1A-7':
+      return `<svg viewBox="0 0 460 175" class="w-full max-w-lg">
+        <!-- Option A -->
+        <g transform="translate(10,5)">
+          ${SVGGeom.label(12, 16, 'A.', 12, '#0f172a')}
+          <polygon points="32,45 78,125 68,131 22,51" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.8"/>
+          <circle cx="27" cy="48" r="2.5" fill="#0f172a"/>
+          ${SVGGeom.arrow(27, 48, 27, 8, '#dc2626', 2)} ${SVGGeom.label(38, 16, 'R', 11, '#dc2626')}
+          ${SVGGeom.arrow(50, 88, 50, 132, '#2563eb', 2)} ${SVGGeom.label(39, 126, 'W', 11, '#2563eb')}
+          ${SVGGeom.arrow(73, 128, 102, 128, '#059669', 2)} ${SVGGeom.label(106, 132, 'F', 11, '#059669')}
+        </g>
+        <!-- Option B -->
+        <g transform="translate(120,5)">
+          ${SVGGeom.label(12, 16, 'B.', 12, '#0f172a')}
+          <polygon points="52,45 98,125 88,131 42,51" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.8"/>
+          <circle cx="47" cy="48" r="2.5" fill="#0f172a"/>
+          ${SVGGeom.arrow(47, 48, 12, 48, '#dc2626', 2)} ${SVGGeom.label(22, 40, 'R', 11, '#dc2626')}
+          ${SVGGeom.arrow(70, 88, 70, 132, '#2563eb', 2)} ${SVGGeom.label(59, 126, 'W', 11, '#2563eb')}
+          ${SVGGeom.arrow(93, 128, 115, 128, '#059669', 2)} ${SVGGeom.label(118, 132, 'F', 11, '#059669')}
+        </g>
+        <!-- Option C -->
+        <g transform="translate(235,5)">
+          ${SVGGeom.label(12, 16, 'C.', 12, '#0f172a')}
+          <polygon points="42,45 88,125 78,131 32,51" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.8"/>
+          <circle cx="37" cy="48" r="2.5" fill="#0f172a"/>
+          ${SVGGeom.arrow(37, 48, 22, 12, '#dc2626', 2)} ${SVGGeom.label(32, 16, 'R', 11, '#dc2626')}
+          ${SVGGeom.arrow(60, 88, 60, 132, '#2563eb', 2)} ${SVGGeom.label(49, 126, 'W', 11, '#2563eb')}
+          ${SVGGeom.arrow(83, 128, 110, 128, '#059669', 2)} ${SVGGeom.label(114, 132, 'F', 11, '#059669')}
+        </g>
+        <!-- Option D -->
+        <g transform="translate(348,5)">
+          ${SVGGeom.label(12, 16, 'D.', 12, '#0f172a')}
+          <polygon points="46,45 92,125 82,131 36,51" fill="#f1f5f9" stroke="#1e293b" stroke-width="1.8"/>
+          <circle cx="41" cy="48" r="2.5" fill="#0f172a"/>
+          ${SVGGeom.arrow(41, 48, 16, 28, '#dc2626', 2)} ${SVGGeom.label(26, 24, 'R', 11, '#dc2626')}
+          ${SVGGeom.arrow(64, 88, 64, 132, '#2563eb', 2)} ${SVGGeom.label(53, 126, 'W', 11, '#2563eb')}
+          ${SVGGeom.arrow(87, 128, 110, 128, '#059669', 2)} ${SVGGeom.label(113, 132, 'F', 11, '#059669')}
+        </g>
+      </svg>`;
+
+    case '1A-8':
+      return `<svg viewBox="0 0 300 185" class="w-full max-w-xs">
+        <line x1="75" y1="22" x2="125" y2="22" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>
+        <line x1="65" y1="92" x2="185" y2="92" stroke="#0f172a" stroke-width="1.4" stroke-dasharray="4,3"/>
+        <line x1="75" y1="162" x2="125" y2="162" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>
+        <!-- Trajectory -->
+        <path d="M 98,92 L 98,28 C 98,20 108,20 108,28 L 108,158" fill="none" stroke="#2563eb" stroke-width="2"/>
+        <polygon points="108,162 104,154 112,154" fill="#2563eb"/>
+        <circle cx="98" cy="92" r="4" fill="#dc2626"/>
+        ${SVGGeom.arrow(98, 92, 98, 62, '#dc2626', 2)}
+        ${SVGGeom.label(110, 72, 'u', 12, '#dc2626')}
+        ${SVGGeom.label(103, 14, 'P', 12, '#0f172a')}
+        ${SVGGeom.label(86, 104, 'O', 12, '#0f172a')}
+        ${SVGGeom.label(108, 177, 'Q', 12, '#0f172a')}
+        <line x1="78" y1="22" x2="78" y2="92" stroke="#475569" stroke-width="1.2"/>
+        ${SVGGeom.label(66, 60, 'H', 12, '#475569')}
+        <line x1="122" y1="92" x2="122" y2="162" stroke="#475569" stroke-width="1.2"/>
+        ${SVGGeom.label(134, 130, 'H', 12, '#475569')}
+        ${SVGGeom.label(238, 88, 'potential', 11, '#334155')}
+        ${SVGGeom.label(238, 102, 'energy = 0', 11, '#334155')}
+      </svg>`;
+
+    case '1A-9':
+      return `<svg viewBox="0 0 340 140" class="w-full max-w-xs">
+        <line x1="20" y1="120" x2="320" y2="120" stroke="#334155" stroke-width="2.5"/>
+        <line x1="35" y1="22" x2="290" y2="120" stroke="#334155" stroke-width="2"/>
+        <circle cx="75" cy="37" r="4.5" fill="#dc2626"/>
+        ${SVGGeom.arrow(75, 37, 130, 37, '#dc2626', 2)}
+        ${SVGGeom.label(112, 28, 'u', 12, '#dc2626')}
+        ${SVGGeom.label(75, 25, 'X', 12, '#0f172a')}
+        <path d="M 75,37 Q 165,37 228,96" fill="none" stroke="#2563eb" stroke-width="2"/>
+        ${SVGGeom.label(234, 86, 'Y', 12, '#0f172a')}
+        <path d="M 255,120 A 35,35 0 0,1 259,108" fill="none" stroke="#334155" stroke-width="1.4"/>
+        ${SVGGeom.label(245, 114, 'θ', 12, '#0f172a')}
+      </svg>`;
+
+    case '1A-10':
+      return `<svg viewBox="0 0 420 145" class="w-full max-w-md">
+        <!-- Fig 1 -->
+        ${SVGGeom.label(42, 48, 'Top view', 11, '#334155')}
+        <circle cx="115" cy="78" r="24" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+        <rect x="91" y="73" width="48" height="10" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+        ${SVGGeom.arrow(91, 78, 91, 115, '#dc2626', 2)} ${SVGGeom.label(72, 102, '10 N', 11, '#dc2626')}
+        ${SVGGeom.arrow(139, 78, 139, 41, '#dc2626', 2)} ${SVGGeom.label(160, 56, '10 N', 11, '#dc2626')}
+        <line x1="91" y1="36" x2="139" y2="36" stroke="#334155" stroke-width="1.3"/>
+        ${SVGGeom.label(115, 28, '0.005 m', 11, '#0f172a')}
+        ${SVGGeom.label(138, 115, 'screw', 11, '#334155')}
+        ${SVGGeom.label(115, 136, 'Figure (1)', 11, '#475569')}
+        <!-- Fig 2 -->
+        <rect x="260" y="38" width="90" height="32" rx="8" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+        <rect x="350" y="50" width="45" height="8" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+        <line x1="250" y1="38" x2="250" y2="70" stroke="#334155" stroke-width="1.3"/>
+        ${SVGGeom.label(224, 58, '0.025 m', 11, '#0f172a')}
+        ${SVGGeom.label(318, 26, 'handle of the screwdriver', 10, '#334155')}
+        ${SVGGeom.label(375, 82, 'Side view', 11, '#334155')}
+        ${SVGGeom.label(320, 136, 'Figure (2)', 11, '#475569')}
+      </svg>`;
+
+    case '1A-12':
+      return `<svg viewBox="0 0 240 175" class="w-full max-w-xs">
+        <circle cx="120" cy="122" r="44" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+        ${SVGGeom.label(120, 145, 'Earth', 12, '#0f172a')}
+        <circle cx="120" cy="78" r="4" fill="#dc2626"/> ${SVGGeom.label(106, 75, 'X', 12, '#0f172a')}
+        <circle cx="120" cy="34" r="4" fill="#2563eb"/> ${SVGGeom.label(106, 36, 'Y', 12, '#0f172a')}
+        <line x1="120" y1="78" x2="120" y2="122" stroke="#334155" stroke-width="1.3"/>
+        ${SVGGeom.label(111, 104, 'r', 11, '#0f172a')}
+        <line x1="132" y1="34" x2="132" y2="122" stroke="#334155" stroke-width="1.3"/>
+        ${SVGGeom.label(144, 82, '2r', 11, '#0f172a')}
+      </svg>`;
+
+    case '1A-13':
+      return `<svg viewBox="0 0 360 220" class="w-full max-w-sm">
+        ${SVGGeom.grid(30, 15, 7, 5, 42, 38, 4)}
+        <!-- Mirror M1: from (x=4, y=2) to (x=5, y=1) -->
+        <line x1="198" y1="91" x2="240" y2="53" stroke="#0f172a" stroke-width="3.5"/>
+        ${SVGGeom.label(190, 62, 'M₁', 12, '#0f172a')}
+        <!-- Mirror M2: from (x=4, y=3) to (x=5, y=4) -->
+        <line x1="198" y1="129" x2="240" y2="167" stroke="#0f172a" stroke-width="3.5"/>
+        ${SVGGeom.label(190, 162, 'M₂', 12, '#0f172a')}
+        <!-- Points P, Q, R, O -->
+        <circle cx="156" cy="15" r="4.5" fill="#2563eb"/> ${SVGGeom.label(144, 22, 'P', 12, '#2563eb')}
+        <circle cx="72" cy="129" r="4.5" fill="#2563eb"/> ${SVGGeom.label(62, 122, 'Q', 12, '#2563eb')}
+        <circle cx="156" cy="205" r="4.5" fill="#2563eb"/> ${SVGGeom.label(144, 202, 'R', 12, '#2563eb')}
+        <circle cx="282" cy="91" r="4.5" fill="#dc2626"/> ${SVGGeom.label(292, 84, 'O', 12, '#dc2626')}
+      </svg>`;
+
+    case '1A-14':
+      return `<svg viewBox="0 0 320 155" class="w-full max-w-xs">
+        <rect x="30" y="15" width="230" height="42" fill="#f8fafc"/>
+        <rect x="30" y="57" width="230" height="42" fill="#e0f2fe"/>
+        <rect x="30" y="99" width="230" height="42" fill="#fef3c7"/>
+        <line x1="30" y1="57" x2="260" y2="57" stroke="#334155" stroke-width="1.8"/>
+        <line x1="30" y1="99" x2="260" y2="99" stroke="#334155" stroke-width="1.8"/>
+        ${SVGGeom.arrow(65, 22, 110, 57, '#dc2626', 2)}
+        ${SVGGeom.arrow(110, 57, 130, 99, '#dc2626', 2)}
+        ${SVGGeom.arrow(130, 99, 150, 57, '#dc2626', 2)}
+        ${SVGGeom.label(275, 40, 'X', 13, '#0f172a')}
+        ${SVGGeom.label(275, 82, 'Y', 13, '#0f172a')}
+        ${SVGGeom.label(275, 124, 'Z', 13, '#0f172a')}
+      </svg>`;
+
+    case '1A-15':
+      return `<svg viewBox="0 0 430 165" class="w-full max-w-md">
+        ${SVGGeom.arrow(155, 16, 245, 16, '#2563eb', 2)}
+        ${SVGGeom.label(200, 12, 'direction of wave propagation', 11, '#2563eb')}
+        ${SVGGeom.arrow(95, 148, 95, 25, '#0f172a', 1.8)}
+        ${SVGGeom.arrow(95, 88, 345, 88, '#0f172a', 1.8)}
+        ${SVGGeom.label(48, 36, 'displacement of', 10, '#0f172a')}
+        ${SVGGeom.label(48, 48, 'air particles', 10, '#0f172a')}
+        ${SVGGeom.label(86, 92, '0', 11, '#0f172a')}
+        ${SVGGeom.label(385, 85, 'distance along the', 10, '#0f172a')}
+        ${SVGGeom.label(385, 97, 'direction of propagation', 10, '#0f172a')}
+        <rect x="95" y="42" width="220" height="92" fill="none" stroke="#94a3b8" stroke-dasharray="4,3"/>
+        <path d="M 95,42 C 122,42 128,134 150,134 C 172,134 178,42 205,42 C 232,42 238,134 260,134 C 282,134 288,42 315,42" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+        <circle cx="122.5" cy="88" r="3.5" fill="#0f172a"/> ${SVGGeom.label(132, 82, 'P', 11, '#0f172a')}
+        <circle cx="177.5" cy="88" r="3.5" fill="#0f172a"/> ${SVGGeom.label(187, 82, 'Q', 11, '#0f172a')}
+        <circle cx="260" cy="88" r="3.5" fill="#0f172a"/> ${SVGGeom.label(270, 82, 'R', 11, '#0f172a')}
+      </svg>`;
+
+    case '1A-16':
+      return `<svg viewBox="0 0 380 120" class="w-full max-w-sm">
+        <rect x="25" y="15" width="280" height="90" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>
+        ${SVGGeom.label(340, 26, 'Top view', 11, '#334155')}
+        <text x="65" y="64" font-size="14" font-weight="bold" fill="#dc2626" text-anchor="middle">×</text>
+        ${SVGGeom.label(65, 46, 'S₁', 12, '#0f172a')}
+        <text x="145" y="64" font-size="14" font-weight="bold" fill="#2563eb" text-anchor="middle">×</text>
+        ${SVGGeom.label(145, 46, 'P', 12, '#0f172a')}
+        <text x="265" y="64" font-size="14" font-weight="bold" fill="#dc2626" text-anchor="middle">×</text>
+        ${SVGGeom.label(265, 46, 'S₂', 12, '#0f172a')}
+        <line x1="65" y1="60" x2="265" y2="60" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3"/>
+        ${SVGGeom.label(105, 78, '6 cm', 11, '#334155')}
+        ${SVGGeom.label(205, 78, '8 cm', 11, '#334155')}
+      </svg>`;
+
+    case '1A-19':
+      return `<svg viewBox="0 0 420 120" class="w-full max-w-md">
+        <ellipse cx="165" cy="60" rx="7" ry="44" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8"/>
+        ${SVGGeom.label(165, 11, 'convex lens', 11, '#0284c7')}
+        <line x1="42" y1="60" x2="380" y2="60" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3"/>
+        <ellipse cx="42" cy="60" rx="3" ry="11" fill="#dc2626"/>
+        ${SVGGeom.label(20, 64, 'object', 11, '#dc2626')}
+        <circle cx="105" cy="60" r="3" fill="#0f172a"/> ${SVGGeom.label(105, 76, 'F', 11, '#0f172a')}
+        <circle cx="225" cy="60" r="3" fill="#0f172a"/> ${SVGGeom.label(225, 76, "F'", 11, '#0f172a')}
+        <ellipse cx="380" cy="60" rx="3.5" ry="20" fill="#2563eb"/>
+        ${SVGGeom.label(402, 64, 'image', 11, '#2563eb')}
+        ${SVGGeom.label(74, 52, '11.0 cm', 10, '#334155')}
+        ${SVGGeom.label(302, 52, '40.1 cm', 10, '#334155')}
+        ${SVGGeom.label(165, 112, 'foci', 11, '#334155')}
+      </svg>`;
+
+    case '1A-20':
+      return `<svg viewBox="0 0 300 135" class="w-full max-w-xs">
+        <rect x="40" y="20" width="210" height="45" fill="#f8fafc"/>
+        <rect x="40" y="65" width="210" height="55" fill="#e0f2fe"/>
+        <line x1="40" y1="65" x2="250" y2="65" stroke="#0284c7" stroke-width="2"/>
+        <line x1="145" y1="22" x2="145" y2="112" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3"/>
+        ${SVGGeom.label(145, 15, 'normal', 11, '#334155')}
+        ${SVGGeom.label(222, 46, 'air', 12, '#334155')}
+        ${SVGGeom.label(222, 92, 'water', 12, '#0369a1')}
+        ${SVGGeom.arrow(85, 112, 145, 65, '#dc2626', 2)}
+        ${SVGGeom.label(78, 126, 'ultrasound beam', 11, '#dc2626')}
+      </svg>`;
+
+    case '1A-23':
+      return `<svg viewBox="0 0 380 165" class="w-full max-w-sm">
+        ${SVGGeom.arrow(45, 22, 315, 22, '#2563eb', 1.6)}
+        ${SVGGeom.arrow(45, 42, 315, 42, '#2563eb', 1.6)}
+        ${SVGGeom.arrow(45, 62, 315, 62, '#2563eb', 1.6)}
+        ${SVGGeom.arrow(45, 82, 315, 82, '#2563eb', 1.6)}
+        ${SVGGeom.arrow(45, 102, 315, 102, '#2563eb', 1.6)}
+        ${SVGGeom.arrow(45, 122, 315, 122, '#2563eb', 1.6)}
+        ${SVGGeom.label(350, 66, 'electric', 11, '#2563eb')}
+        ${SVGGeom.label(350, 80, 'field E', 11, '#2563eb')}
+        <circle cx="175" cy="152" r="4.5" fill="#dc2626"/>
+        ${SVGGeom.label(162, 156, 'X', 12, '#dc2626')}
+        ${SVGGeom.arrow(175, 152, 175, 124, '#dc2626', 2)}
+        ${SVGGeom.label(186, 138, 'v', 12, '#dc2626')}
+        ${SVGGeom.label(186, 116, 'P', 11, '#0f172a')}
+        <line x1="175" y1="122" x2="175" y2="26" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,3"/>
+        ${SVGGeom.label(175, 14, 'Q', 12, '#0f172a')}
+        <path d="M 175,122 Q 170,56 58,34" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
+        ${SVGGeom.label(46, 36, 'R', 12, '#dc2626')}
+      </svg>`;
+
+    case '1A-24':
+      return `<svg viewBox="0 0 230 165" class="w-full max-w-xs">
+        <rect x="65" y="30" width="100" height="100" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="65" cy="30" r="5" fill="#dc2626"/>
+        ${SVGGeom.label(48, 28, 'P', 12, '#0f172a')}
+        ${SVGGeom.label(82, 46, '+Q', 11, '#dc2626')}
+        ${SVGGeom.label(180, 28, 'M', 12, '#0f172a')}
+        ${SVGGeom.label(48, 138, 'O', 12, '#0f172a')}
+        <circle cx="165" cy="130" r="5" fill="#2563eb"/>
+        ${SVGGeom.label(180, 138, 'N', 12, '#0f172a')}
+        ${SVGGeom.label(146, 122, '−Q', 11, '#2563eb')}
+        ${SVGGeom.label(115, 22, 'r', 11, '#334155')}
+        ${SVGGeom.label(115, 144, 'r', 11, '#334155')}
+        ${SVGGeom.label(54, 82, 'r', 11, '#334155')}
+        ${SVGGeom.label(176, 82, 'r', 11, '#334155')}
+      </svg>`;
+
+    case '1A-26':
+      return `<svg viewBox="0 0 320 145" class="w-full max-w-xs">
+        <circle cx="145" cy="24" r="3" fill="#0f172a"/>
+        <circle cx="175" cy="24" r="3" fill="#0f172a"/>
+        ${SVGGeom.label(160, 16, 'V₀', 12, '#0f172a')}
+        <polyline points="145,24 45,24 45,112 95,112" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+        <polyline points="175,24 275,24 275,112 225,112" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+        <line x1="45" y1="64" x2="80" y2="64" stroke="#1e293b" stroke-width="1.8"/>
+        <rect x="80" y="54" width="54" height="20" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+        ${SVGGeom.label(107, 45, '0.1 MΩ', 11, '#92400e')}
+        <line x1="134" y1="64" x2="186" y2="64" stroke="#1e293b" stroke-width="1.8"/>
+        <rect x="186" y="54" width="54" height="20" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8"/>
+        ${SVGGeom.label(213, 45, '1 MΩ', 11, '#075985')}
+        <line x1="240" y1="64" x2="275" y2="64" stroke="#1e293b" stroke-width="1.8"/>
+        <line x1="160" y1="64" x2="160" y2="112" stroke="#1e293b" stroke-width="1.8"/>
+        <line x1="119" y1="112" x2="201" y2="112" stroke="#1e293b" stroke-width="1.8"/>
+        <circle cx="107" cy="112" r="13" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+        ${SVGGeom.label(107, 116, 'V₁', 11, '#0f172a')}
+        <circle cx="213" cy="112" r="13" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+        ${SVGGeom.label(213, 116, 'V₂', 11, '#0f172a')}
+      </svg>`;
+
+    case '1A-27':
+      return `<svg viewBox="0 0 420 175" class="w-full max-w-md">
+        <!-- Live & Neutral -->
+        <line x1="55" y1="142" x2="395" y2="142" stroke="#dc2626" stroke-width="2.2"/>
+        ${SVGGeom.label(28, 145, 'Live', 11, '#dc2626')}
+        <line x1="55" y1="162" x2="395" y2="162" stroke="#2563eb" stroke-width="2.2"/>
+        ${SVGGeom.label(28, 165, 'Neutral', 11, '#2563eb')}
+        <!-- Lamps L1, L2, L3 -->
+        <circle cx="120" cy="36" r="13" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.8"/>
+        <path d="M 113,36 Q 120,26 127,36" fill="none" stroke="#ca8a04" stroke-width="1.6"/>
+        ${SVGGeom.label(120, 16, 'L₁', 12, '#0f172a')}
+        <circle cx="220" cy="36" r="13" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.8"/>
+        <path d="M 213,36 Q 220,26 227,36" fill="none" stroke="#ca8a04" stroke-width="1.6"/>
+        ${SVGGeom.label(220, 16, 'L₂', 12, '#0f172a')}
+        <circle cx="320" cy="36" r="13" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.8"/>
+        <path d="M 313,36 Q 320,26 327,36" fill="none" stroke="#ca8a04" stroke-width="1.6"/>
+        ${SVGGeom.label(320, 16, 'L₃', 12, '#0f172a')}
+        <!-- Switches S1, S2, S3 -->
+        <line x1="92" y1="36" x2="107" y2="36" stroke="#1e293b" stroke-width="1.6"/>
+        <line x1="92" y1="36" x2="92" y2="68" stroke="#1e293b" stroke-width="1.6"/>
+        <line x1="92" y1="86" x2="84" y2="70" stroke="#1e293b" stroke-width="2"/>
+        <line x1="92" y1="86" x2="92" y2="162" stroke="#1e293b" stroke-width="1.6"/>
+        ${SVGGeom.label(76, 82, 'S₁', 11, '#0f172a')}
+
+        <line x1="192" y1="36" x2="207" y2="36" stroke="#1e293b" stroke-width="1.6"/>
+        <line x1="192" y1="36" x2="192" y2="68" stroke="#1e293b" stroke-width="1.6"/>
+        <line x1="192" y1="86" x2="184" y2="70" stroke="#1e293b" stroke-width="2"/>
+        <polyline points="192,86 192,102 148,102" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+        ${SVGGeom.label(176, 82, 'S₂', 11, '#0f172a')}
+
+        <line x1="292" y1="36" x2="307" y2="36" stroke="#1e293b" stroke-width="1.6"/>
+        <line x1="292" y1="36" x2="292" y2="68" stroke="#1e293b" stroke-width="1.6"/>
+        <line x1="292" y1="86" x2="284" y2="70" stroke="#1e293b" stroke-width="2"/>
+        <polyline points="292,86 292,118 92,118" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+        ${SVGGeom.label(276, 82, 'S₃', 11, '#0f172a')}
+
+        <!-- Right leads -->
+        <polyline points="133,36 148,36 148,142" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+        <polyline points="233,36 248,36 248,118" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+        <polyline points="333,36 348,36 348,162" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+      </svg>`;
+
+    case '1A-28':
+      return `<svg viewBox="0 0 320 165" class="w-full max-w-xs">
+        <!-- Magnet -->
+        <polygon points="45,35 78,20 112,20 112,115 78,130 45,130" fill="#cbd5e1" stroke="#334155" stroke-width="1.8"/>
+        ${SVGGeom.label(58, 82, 'S', 13, '#0f172a')}
+        ${SVGGeom.label(96, 82, 'N', 13, '#dc2626')}
+        <!-- Coil -->
+        <polygon points="215,35 248,20 248,108 215,123" fill="none" stroke="#b45309" stroke-width="3"/>
+        <line x1="215" y1="74" x2="150" y2="108" stroke="#b45309" stroke-width="2"/>
+        <line x1="215" y1="82" x2="136" y2="122" stroke="#b45309" stroke-width="2"/>
+        <!-- Slip rings & battery -->
+        <circle cx="150" cy="108" r="8" fill="none" stroke="#475569" stroke-width="2"/>
+        <circle cx="136" cy="122" r="8" fill="none" stroke="#475569" stroke-width="2"/>
+        <polyline points="142,108 92,108 92,145 122,145" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+        <line x1="122" y1="137" x2="122" y2="153" stroke="#1e293b" stroke-width="2.5"/>
+        <line x1="128" y1="140" x2="128" y2="150" stroke="#1e293b" stroke-width="2.5"/>
+        <polyline points="128,145 154,145 170,138" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+        <polyline points="172,145 202,145 202,122 144,122" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+        ${SVGGeom.label(112, 160, 'observer', 11, '#334155')}
+      </svg>`;
+
+    case '1A-32':
+      return `<svg viewBox="0 0 380 215" class="w-full max-w-sm">
+        ${SVGGeom.grid(75, 22, 8, 7, 32, 22, 1)}
+        ${SVGGeom.label(42, 20, 'mass number', 10, '#0f172a')}
+        ${SVGGeom.label(355, 195, 'atomic number', 10, '#0f172a')}
+        ${[228,226,224,222,220,218,216,214,212].map((v, i) => SVGGeom.label(60, 26 + i * 22, v, 10, '#334155')).join('')}
+        ${[81,82,83,84,85,86,87,88,89].map((v, i) => SVGGeom.label(75 + i * 32, 190, v, 10, '#334155')).join('')}
+        <!-- Radium-226 at (88, 226) -> x=75+7*32=299, y=22+22=44 -->
+        <circle cx="299" cy="44" r="4.5" fill="#dc2626"/> ${SVGGeom.label(318, 36, 'radium-226', 10, '#dc2626')}
+        <!-- W at (83, 218) -> x=75+2*32=139, y=22+5*22=132 -->
+        <circle cx="139" cy="132" r="4.5" fill="#2563eb"/> ${SVGGeom.label(128, 126, 'W', 11, '#2563eb')}
+        <!-- X at (86, 218) -> x=75+5*32=235, y=132 -->
+        <circle cx="235" cy="132" r="4.5" fill="#2563eb"/> ${SVGGeom.label(224, 126, 'X', 11, '#2563eb')}
+        <!-- Y at (83, 216) -> x=139, y=22+6*22=154 -->
+        <circle cx="139" cy="154" r="4.5" fill="#2563eb"/> ${SVGGeom.label(128, 148, 'Y', 11, '#2563eb')}
+        <!-- Z at (82, 214) -> x=75+32=107, y=22+7*22=176 -->
+        <circle cx="107" cy="176" r="4.5" fill="#2563eb"/> ${SVGGeom.label(96, 170, 'Z', 11, '#2563eb')}
+      </svg>`;
+
+    // Paper 1B Diagrams
+    case '1B-2':
+      return `<svg viewBox="0 0 360 155" class="w-full max-w-sm">
+        <line x1="25" y1="138" x2="335" y2="138" stroke="#334155" stroke-width="2.5"/>
+        <!-- Trolley -->
+        <rect x="65" y="102" width="68" height="24" rx="3" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="80" cy="131" r="6" fill="#475569"/>
+        <circle cx="118" cy="131" r="6" fill="#475569"/>
+        <rect x="92" y="88" width="14" height="14" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+        ${SVGGeom.label(82, 82, 'P', 12, '#0f172a')}
+        <circle cx="99" cy="83" r="4.5" fill="#dc2626"/>
+        ${SVGGeom.arrow(99, 83, 99, 44, '#dc2626', 2)}
+        ${SVGGeom.label(126, 52, `${p.vy || 5} m s⁻¹`, 11, '#dc2626')}
+        ${SVGGeom.arrow(140, 114, 176, 114, '#2563eb', 2)}
+        ${SVGGeom.label(208, 118, `${p.vx || 2} m s⁻¹`, 11, '#2563eb')}
+        <!-- Trajectory -->
+        <path d="M 99,83 Q 168,18 237,83" fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4,3"/>
+        <line x1="50" y1="83" x2="305" y2="83" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/>
+        ${SVGGeom.label(42, 66, 'level of', 10, '#475569')}
+        ${SVGGeom.label(42, 78, 'projection', 10, '#475569')}
+        <circle cx="237" cy="83" r="4.5" fill="#dc2626"/>
+        <rect x="203" y="102" width="68" height="24" rx="3" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>
+        <circle cx="218" cy="131" r="6" fill="#475569"/>
+        <circle cx="256" cy="131" r="6" fill="#475569"/>
+        <rect x="230" y="88" width="14" height="14" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+        ${SVGGeom.arrow(278, 114, 314, 114, '#2563eb', 2)}
+      </svg>`;
+
+    case '1B-3': {
+      const v0 = p.v0 || -10;
+      const v10 = p.v10 || 15;
+      // Map t in [0,10] to x in [55, 355], v in [-15,20] to y in [195, 25]
+      const mapX = (t) => 55 + t * 30;
+      const mapY = (v) => 122 - v * 4.8;
+      return `<svg viewBox="0 0 420 225" class="w-full max-w-md">
+        <!-- Top inset -->
+        <line x1="65" y1="30" x2="345" y2="30" stroke="#334155" stroke-width="2"/>
+        <rect x="195" y="14" width="22" height="16" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+        ${SVGGeom.label(206, 26, 'K', 11, '#1d4ed8')}
+        ${SVGGeom.label(206, 44, 'O', 11, '#0f172a')}
+        ${SVGGeom.label(110, 22, 'left (−)', 10, '#475569')}
+        ${SVGGeom.label(300, 22, 'right (+)', 10, '#475569')}
+        <!-- v-t graph -->
+        ${SVGGeom.grid(55, 50, 10, 7, 30, 24, 1)}
+        ${SVGGeom.arrow(55, 218, 55, 42, '#0f172a', 1.8)}
+        ${SVGGeom.arrow(55, 122, 375, 122, '#0f172a', 1.8)}
+        ${SVGGeom.label(55, 36, 'velocity / m s⁻¹', 10, '#0f172a')}
+        ${SVGGeom.label(392, 126, 'time / s', 10, '#0f172a')}
+        ${[15, 10, 5, 0, -5, -10, -15].map((v) => SVGGeom.label(42, mapY(v) + 4, v, 10, '#334155')).join('')}
+        ${[1,2,3,4,5,6,7,8,9,10].map((t) => SVGGeom.label(mapX(t), 134, t, 9, '#334155')).join('')}
+        <line x1="${mapX(0)}" y1="${mapY(v0)}" x2="${mapX(10)}" y2="${mapY(v10)}" stroke="#dc2626" stroke-width="2.6"/>
+      </svg>`;
+    }
+
+    case '1B-4':
+      return `<svg viewBox="0 0 420 155" class="w-full max-w-md">
+        <!-- Clock Top View -->
+        <circle cx="95" cy="78" r="54" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+        <circle cx="95" cy="78" r="3" fill="#0f172a"/>
+        ${SVGGeom.label(95, 38, '12', 11, '#0f172a')}
+        ${SVGGeom.label(136, 82, '3', 11, '#0f172a')}
+        ${SVGGeom.label(95, 124, '6', 11, '#0f172a')}
+        ${SVGGeom.label(54, 82, '9', 11, '#0f172a')}
+        <line x1="95" y1="78" x2="72" y2="62" stroke="#1e293b" stroke-width="3"/>
+        <line x1="95" y1="78" x2="128" y2="58" stroke="#1e293b" stroke-width="2.2"/>
+        <line x1="95" y1="78" x2="91" y2="116" stroke="#dc2626" stroke-width="1.5"/>
+        <rect x="89" y="102" width="5" height="6" fill="#2563eb"/>
+        ${SVGGeom.label(152, 114, 'plasticine Q', 10, '#2563eb')}
+        ${SVGGeom.label(166, 48, 'Top view', 11, '#334155')}
+        <!-- Side view FBD -->
+        <line x1="255" y1="92" x2="395" y2="92" stroke="#475569" stroke-width="1.8" stroke-dasharray="4,3"/>
+        <rect x="292" y="74" width="24" height="18" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.8"/>
+        ${SVGGeom.arrow(304, 74, 304, 36, '#059669', 2)}
+        ${SVGGeom.label(304, 28, 'normal reaction', 10, '#059669')}
+        ${SVGGeom.arrow(304, 84, 304, 128, '#dc2626', 2)}
+        ${SVGGeom.label(304, 142, 'weight', 10, '#dc2626')}
+        ${SVGGeom.arrow(292, 83, 255, 83, '#2563eb', 2, true)}
+        ${SVGGeom.label(245, 72, 'friction (to centre)', 10, '#2563eb')}
+      </svg>`;
+
+    case '1B-5':
+      return `<svg viewBox="0 0 420 130" class="w-full max-w-md">
+        <line x1="25" y1="108" x2="395" y2="108" stroke="#334155" stroke-width="2.5"/>
+        <!-- Trolley A -->
+        <rect x="65" y="78" width="76" height="20" fill="#64748b" stroke="#0f172a" stroke-width="1.8"/>
+        <rect x="85" y="64" width="48" height="14" fill="#94a3b8" stroke="#0f172a" stroke-width="1.5"/>
+        <circle cx="152" cy="71" r="6" fill="#dc2626"/>
+        <circle cx="80" cy="103" r="5" fill="#1e293b"/><circle cx="126" cy="103" r="5" fill="#1e293b"/>
+        ${SVGGeom.label(52, 92, 'A', 12, '#0f172a')}
+        <!-- Trolley B -->
+        <rect x="275" y="78" width="76" height="20" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/>
+        <rect x="285" y="64" width="48" height="14" fill="#94a3b8" stroke="#0f172a" stroke-width="1.5"/>
+        <circle cx="264" cy="71" r="6" fill="#dc2626"/>
+        <circle cx="290" cy="103" r="5" fill="#1e293b"/><circle cx="336" cy="103" r="5" fill="#1e293b"/>
+        ${SVGGeom.label(364, 92, 'B', 12, '#0f172a')}
+        ${SVGGeom.label(208, 22, 'force sensors with rubber bungs', 11, '#334155')}
+        ${SVGGeom.label(208, 124, 'smooth straight runway', 11, '#475569')}
+      </svg>`;
+
+    case '1B-6': {
+      const vDist = p.v || 60;
+      return `<svg viewBox="0 0 420 140" class="w-full max-w-md">
+        <rect x="55" y="25" width="135" height="82" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+        <polygon points="75,98 75,38 88,38 88,82 102,82 102,98" fill="#cbd5e1" stroke="#475569" stroke-width="1.4"/>
+        <rect x="90" y="42" width="7" height="40" fill="#2563eb"/>
+        ${SVGGeom.label(126, 48, 'smartphone', 10, '#1d4ed8')}
+        ${SVGGeom.label(66, 122, 'movable support', 10, '#475569')}
+        <rect x="186" y="42" width="8" height="48" rx="3" fill="#38bdf8" stroke="#0284c7" stroke-width="1.6"/>
+        ${SVGGeom.label(216, 68, 'lens L', 11, '#0284c7')}
+        <rect x="372" y="16" width="10" height="106" fill="#94a3b8" stroke="#334155" stroke-width="1.8"/>
+        ${SVGGeom.label(354, 24, 'wall', 11, '#0f172a')}
+        <line x1="192" y1="114" x2="372" y2="114" stroke="#334155" stroke-width="1.5"/>
+        ${SVGGeom.label(282, 128, `${vDist} cm`, 11, '#0f172a')}
+      </svg>`;
+    }
+
+    case '1B-7':
+      return `<svg viewBox="0 0 430 165" class="w-full max-w-md">
+        <!-- Circuit -->
+        <circle cx="88" cy="24" r="3" fill="#0f172a"/>
+        <circle cx="116" cy="24" r="3" fill="#0f172a"/>
+        ${SVGGeom.label(102, 14, `${p.V || 3.5} V power supply`, 10, '#0f172a')}
+        <polyline points="88,24 25,24 25,112 65,112" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+        <line x1="116" y1="24" x2="132" y2="24" stroke="#1e293b" stroke-width="1.8"/>
+        <rect x="132" y="17" width="38" height="14" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+        ${SVGGeom.label(151, 13, '4.7 Ω', 10, '#92400e')}
+        <polyline points="170,24 190,24 190,46" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+        <circle cx="190" cy="60" r="14" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+        ${SVGGeom.label(190, 64, 'A', 12, '#0f172a')}
+        <path d="M 190,74 C 190,94 152,92 152,110" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+        <line x1="65" y1="112" x2="195" y2="112" stroke="#475569" stroke-width="3.5"/>
+        <circle cx="65" cy="112" r="3.5" fill="#dc2626"/>
+        ${SVGGeom.label(65, 128, 'A', 11, '#dc2626')}
+        ${SVGGeom.label(152, 128, 'C', 11, '#dc2626')}
+        ${SVGGeom.label(108, 146, 'l', 11, '#0f172a')}
+        <!-- Graph I vs l -->
+        ${SVGGeom.grid(245, 22, 5, 7, 32, 17, 1)}
+        ${SVGGeom.arrow(245, 141, 245, 12, '#0f172a', 1.5)}
+        ${SVGGeom.arrow(245, 141, 415, 141, '#0f172a', 1.5)}
+        ${SVGGeom.label(232, 16, 'I/A', 10, '#0f172a')}
+        ${SVGGeom.label(415, 154, 'l/cm', 10, '#0f172a')}
+        ${[0.7, 0.5, 0.3, 0.1].map((v) => SVGGeom.label(232, 141 - v * 170 + 3, v.toFixed(1), 9, '#334155')).join('')}
+        ${[20, 40, 60, 80].map((l) => SVGGeom.label(245 + l * 1.6, 153, l, 9, '#334155')).join('')}
+        <path d="M 245,22 Q 268,78 293,98.5 T 373,120.6" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+        <circle cx="293" cy="98.5" r="3" fill="#dc2626"/>
+      </svg>`;
+
+    case '1B-8':
+      return `<svg viewBox="0 0 420 140" class="w-full max-w-md">
+        <!-- Fig 8.1(a) -->
+        <polygon points="35,45 78,24 102,24 102,88 58,108 35,108" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>
+        ${SVGGeom.label(52, 85, 'S', 13, '#0f172a')}
+        <polygon points="155,45 198,24 222,24 222,88 178,108 155,108" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>
+        ${SVGGeom.label(172, 85, 'N', 13, '#dc2626')}
+        <polygon points="82,76 128,50 172,50 126,76" fill="none" stroke="#b45309" stroke-width="2.4"/>
+        <line x1="74" y1="95" x2="182" y2="34" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3"/>
+        ${SVGGeom.label(66, 106, 'Y', 11, '#0f172a')}
+        ${SVGGeom.label(190, 32, 'X', 11, '#0f172a')}
+        ${SVGGeom.label(135, 122, 'rectangular coil (N turns)', 10, '#334155')}
+        <!-- Fig 8.1(b) -->
+        <rect x="262" y="45" width="32" height="52" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>
+        ${SVGGeom.label(278, 76, 'S', 13, '#0f172a')}
+        <rect x="376" y="45" width="32" height="52" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>
+        ${SVGGeom.label(392, 76, 'N', 13, '#dc2626')}
+        ${SVGGeom.arrow(376, 71, 294, 71, '#2563eb', 1.8)}
+        <line x1="316" y1="86" x2="354" y2="56" stroke="#b45309" stroke-width="3"/>
+        ${SVGGeom.label(354, 68, 'θ', 11, '#0f172a')}
+        ${SVGGeom.label(335, 22, 'magnetic field', 10, '#2563eb')}
+        ${SVGGeom.label(335, 114, 'Fig. 8.1(b)', 10, '#475569')}
+      </svg>`;
+
+    case '1B-10':
+      return `<svg viewBox="0 0 420 140" class="w-full max-w-md">
+        <rect x="32" y="68" width="26" height="28" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.8"/>
+        <rect x="42" y="54" width="6" height="14" fill="#64748b"/>
+        ${SVGGeom.label(24, 112, 'vibrator', 10, '#334155')}
+        <line x1="378" y1="24" x2="378" y2="104" stroke="#1e293b" stroke-width="2.5"/>
+        <line x1="358" y1="104" x2="398" y2="104" stroke="#1e293b" stroke-width="3"/>
+        ${SVGGeom.label(384, 20, 'stand', 10, '#334155')}
+        <line x1="45" y1="54" x2="378" y2="54" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3"/>
+        <!-- 1.5 wavelengths = 3 loops from x=45 to x=378 (len=333, each loop=111) -->
+        <path d="M 45,54 Q 100.5,2 156,54 Q 211.5,106 267,54 Q 322.5,2 378,54" fill="none" stroke="#2563eb" stroke-width="2.6"/>
+        <circle cx="100.5" cy="28" r="4" fill="#dc2626"/>
+        ${SVGGeom.label(100.5, 18, 'X', 12, '#dc2626')}
+        <circle cx="302" cy="34" r="4" fill="#dc2626"/>
+        ${SVGGeom.label(302, 22, 'Y', 12, '#dc2626')}
+        <line x1="45" y1="118" x2="378" y2="118" stroke="#334155" stroke-width="1.5"/>
+        ${SVGGeom.label(211, 134, `${p.L || 90} cm`, 11, '#0f172a')}
+      </svg>`;
+
+    case '1B-12':
+      return `<svg viewBox="0 0 420 155" class="w-full max-w-md">
+        <rect x="215" y="14" width="125" height="128" fill="#f8fafc" stroke="#475569" stroke-width="1.4" stroke-dasharray="4,3"/>
+        ${[32,58,84,110,132].map((y) => [232,258,284,310].map((x) => `<circle cx="${x}" cy="${y}" r="2.2" fill="#334155"/>`).join('')).join('')}
+        ${SVGGeom.arrow(55, 32, 215, 32, '#1e293b', 2.4)}
+        ${SVGGeom.label(135, 14, '¹²C⁺¹ and ¹⁴C⁺¹ ions', 10, '#0f172a')}
+        ${SVGGeom.label(135, 25, 'travelling with the same speed', 10, '#475569')}
+        <!-- 12C+1 path -->
+        <path d="M 215,32 A 44,44 0 0,1 215,120" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+        ${SVGGeom.arrow(215, 120, 175, 120, '#2563eb', 2.2)}
+        ${SVGGeom.label(356, 46, 'path of ¹²C⁺¹ ions', 10, '#2563eb')}
+        <!-- 14C+1 dashed larger path -->
+        <path d="M 215,32 A 51,51 0 0,1 215,134" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
+        ${SVGGeom.label(356, 62, 'path of ¹⁴C⁺¹ ions', 10, '#dc2626')}
+        <rect x="135" y="108" width="34" height="24" fill="#64748b" stroke="#0f172a" stroke-width="1.6"/>
+        ${SVGGeom.label(106, 124, 'detector', 11, '#0f172a')}
+        ${SVGGeom.label(380, 108, 'uniform B field', 10, '#334155')}
+        ${SVGGeom.label(380, 120, 'out of paper', 10, '#334155')}
+      </svg>`;
+
+    // Paper 2C Diagrams
+    case '2C-1':
+      return `<svg viewBox="0 0 260 185" class="w-full max-w-xs">
+        <!-- Back face -->
+        <rect x="95" y="22" width="110" height="100" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>
+        <!-- Front face -->
+        <rect x="55" y="54" width="110" height="100" fill="none" stroke="#1e293b" stroke-width="2"/>
+        <!-- Edges -->
+        <line x1="55" y1="54" x2="95" y2="22" stroke="#1e293b" stroke-width="2"/>
+        <line x1="165" y1="54" x2="205" y2="22" stroke="#1e293b" stroke-width="2"/>
+        <line x1="165" y1="154" x2="205" y2="122" stroke="#1e293b" stroke-width="2"/>
+        <line x1="55" y1="154" x2="95" y2="122" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>
+        <!-- Floor diagonals to X -->
+        <line x1="55" y1="154" x2="205" y2="122" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <line x1="165" y1="154" x2="95" y2="122" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,2"/>
+        <circle cx="130" cy="138" r="3" fill="#2563eb"/>
+        ${SVGGeom.label(130, 129, 'X', 12, '#2563eb')}
+        <!-- Sources P, Q, R, S -->
+        <circle cx="55" cy="54" r="4.5" fill="#f59e0b" stroke="#b45309"/> ${SVGGeom.label(40, 56, 'P', 12, '#0f172a')}
+        <circle cx="165" cy="54" r="4.5" fill="#f59e0b" stroke="#b45309"/> ${SVGGeom.label(180, 56, 'Q', 12, '#0f172a')}
+        <circle cx="205" cy="22" r="4.5" fill="#f59e0b" stroke="#b45309"/> ${SVGGeom.label(218, 24, 'R', 12, '#0f172a')}
+        <circle cx="95" cy="22" r="4.5" fill="#f59e0b" stroke="#b45309"/> ${SVGGeom.label(82, 24, 'S', 12, '#0f172a')}
+      </svg>`;
+
+    case '2C-4':
+      return `<svg viewBox="0 0 300 130" class="w-full max-w-xs">
+        <rect x="35" y="102" width="230" height="12" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.8"/>
+        ${SVGGeom.label(228, 94, 'solar panel', 11, '#334155')}
+        <line x1="150" y1="22" x2="150" y2="102" stroke="#475569" stroke-width="1.4" stroke-dasharray="4,3"/>
+        ${SVGGeom.arrow(115, 22, 150, 102, '#f59e0b', 2.4)}
+        ${SVGGeom.label(90, 26, 'sunlight', 11, '#d97706')}
+        ${SVGGeom.label(138, 52, '20°', 11, '#0f172a')}
+      </svg>`;
+
+    case '2C-5':
+      return `<svg viewBox="0 0 320 175" class="w-full max-w-xs">
+        <polygon points="75,32 95,18 225,52 225,152 205,165 75,130" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.8"/>
+        <line x1="205" y1="65" x2="225" y2="52" stroke="#1e293b" stroke-width="1.6"/>
+        <line x1="75" y1="32" x2="205" y2="65" stroke="#1e293b" stroke-width="1.6"/>
+        <line x1="205" y1="65" x2="205" y2="165" stroke="#1e293b" stroke-width="1.6"/>
+        <!-- Window -->
+        <polygon points="118,68 162,79 162,122 118,111" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8"/>
+        ${SVGGeom.label(60, 86, '3 m', 11, '#0f172a')}
+        ${SVGGeom.label(135, 158, '3 m', 11, '#0f172a')}
+        ${SVGGeom.label(75, 20, '0.1 m', 10, '#334155')}
+        ${SVGGeom.label(106, 94, '1 m', 10, '#0369a1')}
+        ${SVGGeom.label(140, 128, '1 m', 10, '#0369a1')}
+        ${SVGGeom.label(268, 86, 'glass window', 10, '#0369a1')}
+        ${SVGGeom.label(268, 98, '(0.01 m)', 10, '#0369a1')}
+        ${SVGGeom.label(268, 134, 'concrete', 10, '#334155')}
+      </svg>`;
+
+    case '2C-Q3':
+      return `<svg viewBox="0 0 420 135" class="w-full max-w-md">
+        <!-- Container exterior -->
+        <polygon points="28,54 112,24 176,42 176,94 92,124 28,106" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.8"/>
+        <polygon points="28,54 112,24 176,42 92,72" fill="#64748b" stroke="#1e293b" stroke-width="1.6"/>
+        <line x1="92" y1="72" x2="92" y2="124" stroke="#1e293b" stroke-width="1.6"/>
+        ${SVGGeom.label(132, 76, 'container', 11, '#0f172a')}
+        ${SVGGeom.arrow(182, 65, 224, 65, '#0284c7', 2.2)}
+        <!-- Interior vertical farming rack -->
+        <rect x="234" y="22" width="166" height="96" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+        ${[44, 68, 92].map((y) => `
+          <line x1="246" y1="${y}" x2="388" y2="${y}" stroke="#15803d" stroke-width="2"/>
+          <line x1="252" y1="${y + 4}" x2="382" y2="${y + 4}" stroke="#a855f7" stroke-width="2.5"/>
+          <circle cx="268" cy="${y + 15}" r="5" fill="#22c55e"/><circle cx="302" cy="${y + 15}" r="5" fill="#22c55e"/>
+          <circle cx="336" cy="${y + 15}" r="5" fill="#22c55e"/><circle cx="370" cy="${y + 15}" r="5" fill="#22c55e"/>
+        `).join('')}
+        ${SVGGeom.label(317, 15, 'Indoor vertical farming rack + LED grow lights', 10, '#15803d')}
+      </svg>`;
+
+    default:
+      return '';
+  }
+}
+
+// ============================================================================
+// 2. COMPLETE 2025 HKDSE PHYSICS QUESTION BANK (54 QUESTIONS)
+// ============================================================================
+const MC_QUESTIONS = [
+  // PAPER 1A (Q1 - Q33)
+  {
+    id: '1A-Q1', section: '1A', num: 'Q1', marks: 1,
+    topic: 'Heat & Gases • Specific Heat Capacity',
+    stem: 'An equal amount of energy is supplied to each of the substances $P$, $Q$, $R$ and $S$ of mass and specific heat capacity listed below. Which substance would have the largest rise in temperature?',
+    table: {
+      headers: ['substance', 'mass / kg', 'specific heat capacity / J kg⁻¹ °C⁻¹'],
+      rows: [
+        ['P', '2', '4200'],
+        ['Q', '3', '2100'],
+        ['R', '4', '900'],
+        ['S', '5', '840']
+      ]
+    },
+    options: ['P', 'Q', 'R', 'S'],
+    answer: 'C', stat: '88%',
+    hint: 'Use $E = mc\\Delta T \\implies \\Delta T = \\frac{E}{mc}$. Since $E$ is equal for all four substances, the substance with the smallest heat capacity $mc$ experiences the largest temperature rise $\\Delta T$.',
+    explanation: 'Compute $mc$ for each substance: $P: 2 \\times 4200 = 8400\\text{ J °C}^{-1}$; $Q: 3 \\times 2100 = 6300\\text{ J °C}^{-1}$; $R: 4 \\times 900 = 3600\\text{ J °C}^{-1}$; $S: 5 \\times 840 = 4200\\text{ J °C}^{-1}$. Since $R$ has the smallest $mc$, $\\Delta T = E/(mc)$ is largest for $R$.'
+  },
+  {
+    id: '1A-Q2', section: '1A', num: 'Q2', marks: 1,
+    topic: 'Heat & Gases • Specific Latent Heat of Fusion',
+    stem: 'The set-up below can be used to find the specific latent heat of fusion of ice, $l_f$. The energy supplied by the heater is measured by a joulemeter. The mass of ice melted by the heater is given by the difference between the mass of water collected in beakers $P$ and $Q$.<br><br>How would the calculated value of $l_f$ be affected if<br>(I) the heater is not completely covered by the ice?<br>(II) the mass of water collected in beaker $P$ is taken as the mass of ice melted by the heater?',
+    diagram: '1A-2',
+    options: [
+      '(I) decrease  |  (II) increase',
+      '(I) decrease  |  (II) decrease',
+      '(I) increase  |  (II) increase',
+      '(I) increase  |  (II) decrease'
+    ],
+    answer: 'D', stat: '55%',
+    hint: 'Use $l_f = \\frac{E}{m}$. In (I), part of the heater energy $E$ escapes to the air rather than melting ice ($m$ is smaller). In (II), $m_P > m_P - m_Q$ (recorded $m$ is larger).',
+    explanation: '(I) If the heater is not completely covered by ice, some energy is lost to the surroundings, so less ice is melted ($m$ decreases) for the same joulemeter reading $E$. Thus calculated $l_f = E/m$ increases.<br>(II) Using $m_P$ instead of $(m_P - m_Q)$ overestimates the mass $m$ of ice melted by the heater, so calculated $l_f = E/m$ decreases.'
+  },
+  {
+    id: '1A-Q3', section: '1A', num: '*Q3', marks: 1,
+    topic: 'Heat & Gases • Kinetic Theory of Gases',
+    stem: 'Identical closed vessels $X$ and $Y$ contain carbon dioxide ($\\text{CO}_2$) and oxygen ($\\text{O}_2$) respectively. Both gases are at room temperature and atmospheric pressure. Which of the following physical quantities of the gas molecules in the two vessels is/are the same?<br>(1) root-mean-square speed<br>(2) average kinetic energy<br>(3) frequency of collision with the walls of the vessel',
+    diagram: '1A-3',
+    options: ['(1) only', '(2) only', '(1) and (3) only', '(2) and (3) only'],
+    answer: 'B', stat: '33%',
+    hint: 'Average translational kinetic energy depends only on absolute temperature: $E_K = \\frac{3RT}{2N_A}$. Compare molecular masses of $\\text{CO}_2$ ($44\\text{ u}$) and $\\text{O}_2$ ($32\\text{ u}$).',
+    explanation: 'Both vessels are at the same temperature $T$, pressure $p$, and volume $V$.<br>(1) Since $c_{\\text{rms}} = \\sqrt{\\frac{3RT}{M}}$ and $M_{\\text{CO}_2} > M_{\\text{O}_2}$, $c_{\\text{rms}}$ is smaller for $\\text{CO}_2$.<br>(2) Average molecular KE $= \\frac{3RT}{2N_A}$ depends only on $T$, so it is the same.<br>(3) By $pV = N k_B T$, both have the same number of molecules $N$, but $\\text{O}_2$ molecules move faster and hence collide more frequently with the walls.'
+  },
+  {
+    id: '1A-Q4', section: '1A', num: 'Q4', marks: 1,
+    topic: 'Mechanics • Free Fall & Kinematics',
+    stem: 'Water drips regularly at a constant rate from a building’s roof, which is at a height $h$ above the ground. The droplets fall from rest such that the first droplet reaches the ground just when the fourth droplet leaves the roof as shown. If the second droplet is $4.0\\text{ m}$ above the ground at this instant, find $h$. Neglect air resistance.',
+    diagram: '1A-4',
+    options: ['5.8 m', '6.4 m', '7.2 m', '7.8 m'],
+    answer: 'C', stat: '50%',
+    hint: 'Let the time interval between consecutive drops be $T$. At this instant, droplets 1, 2, 3, and 4 have been falling for $3T$, $2T$, $T$, and $0$ respectively.',
+    explanation: 'Since $s = \\frac{1}{2}gt^2 \\propto t^2$, the distances fallen from the roof by droplets 1, 2, and 3 are in the ratio $(3T)^2 : (2T)^2 : T^2 = 9 : 4 : 1$.<br>Thus $h = 9k$, and droplet 2 has fallen $4k = \\frac{4}{9}h$. Its height above the ground is $h - \\frac{4}{9}h = \\frac{5}{9}h = 4.0\\text{ m} \\implies h = 7.2\\text{ m}$.'
+  },
+  {
+    id: '1A-Q5', section: '1A', num: 'Q5', marks: 1,
+    topic: 'Mechanics • Work-Energy Theorem',
+    stem: 'A block, initially at rest, is pulled along a horizontal surface by a force of $10\\text{ N}$ making an angle of $60^\\circ$ with the horizontal. There is a constant friction of $2\\text{ N}$ between the block and the horizontal surface. What is the gain in kinetic energy of the block after moving $5\\text{ m}$?',
+    diagram: '1A-5',
+    options: ['33 J', '25 J', '15 J', '10 J'],
+    answer: 'C', stat: '75%',
+    hint: 'Resolve the pulling force horizontally ($F\\cos 60^\\circ$) and apply the work-energy theorem: $\\Delta E_K = F_{\\text{net}} \\cdot s$.',
+    explanation: 'Horizontal component of pulling force $= 10\\cos 60^\\circ = 5\\text{ N}$.<br>Net horizontal force $= 5 - 2 = 3\\text{ N}$.<br>Gain in kinetic energy $= W_{\\text{net}} = 3 \\times 5 = 15\\text{ J}$.'
+  },
+  {
+    id: '1A-Q6', section: '1A', num: 'Q6', marks: 1,
+    topic: 'Mechanics • Newton’s Second Law in an Elevator',
+    stem: 'An elevator is pulled upward by a cable. The $v\\text{–}t$ graph above shows the variation of the elevator’s velocity with time. Which of the following correctly indicates the variation of the tension $T$ in the cable with time $t$?',
+    diagram: '1A-6',
+    options: [
+      'Trapezoidal graph starting from T = 0, rising linearly, plateauing, then dropping to 0',
+      'Positive step for acceleration, zero during constant speed, negative step for deceleration',
+      'Three horizontal steps: T > mg during acceleration, T = mg during steady speed, and 0 < T < mg during deceleration',
+      'V-shaped graph decreasing linearly during acceleration, constant during steady speed, and increasing linearly during deceleration'
+    ],
+    answer: 'C', stat: '52%',
+    hint: 'Apply $T - mg = ma$ for each of the three stages: constant positive acceleration ($a > 0$), constant velocity ($a = 0$), and constant upward deceleration ($a < 0$).',
+    explanation: 'Stage 1 (uniform upward acceleration $a_1 > 0$): $T = m(g + a_1) > mg$ (constant high value).<br>Stage 2 (uniform upward velocity $a = 0$): $T = mg$ (constant intermediate value).<br>Stage 3 (uniform upward deceleration $a_2 < 0$): $T = m(g - |a_2|) < mg$ (constant lower positive value, returning to $mg$ when stopped).'
+  },
+  {
+    id: '1A-Q7', section: '1A', num: 'Q7', marks: 1,
+    topic: 'Mechanics • Equilibrium of Three Coplanar Forces',
+    stem: 'A uniform rod of weight $W$ hinged at its upper end is at rest under a horizontal force $F$ applied at its lower end. Which figure correctly shows the force $R$ acting on the rod at the hinge?',
+    diagram: '1A-7',
+    options: [
+      'Figure A (R vertically upward)',
+      'Figure B (R horizontally to the left)',
+      'Figure C (R pointing upward and left, steeper than the rod)',
+      'Figure D (R pointing upward and left, shallower than the rod)'
+    ],
+    answer: 'C', stat: '63%',
+    hint: 'For a rigid body in equilibrium under three non-parallel forces ($W$, $F$, and $R$), their lines of action must be concurrent (intersect at a single point).',
+    explanation: 'The vertical line of action of $W$ (through the midpoint of the rod) and the horizontal line of action of $F$ (through the lower end) intersect at a point directly below the midpoint and level with the lower end. The line of action of $R$ from the upper hinge must pass through this intersection point, which makes $R$ steeper than the rod itself (Figure C).'
+  },
+  {
+    id: '1A-Q8', section: '1A', num: 'Q8', marks: 1,
+    topic: 'Mechanics • Conservation of Mechanical Energy',
+    stem: 'A small ball of mass $m$ is thrown vertically upward from point $O$ with an initial speed $u$. It reaches the highest point $P$ and then falls to point $Q$ such that $OP = OQ = H$. The ball’s potential energy at point $O$ is taken to be zero. What are the kinetic energy and potential energy of the ball at point $Q$? Neglect air resistance.',
+    diagram: '1A-8',
+    options: [
+      'KE = mu²  |  PE = −mgH',
+      'KE = mu²  |  PE = mgH',
+      'KE = ½mu²  |  PE = −mgH',
+      'KE = ½mu²  |  PE = mgH'
+    ],
+    answer: 'A', stat: '58%',
+    hint: 'Notice that at the highest point $P$, $\\frac{1}{2}mu^2 = mgH$. At $Q$, the ball is a distance $H$ below the reference level $O$.',
+    explanation: 'At point $Q$ (distance $H$ below $O$), gravitational potential energy is $\\text{PE} = -mgH$.<br>From $O$ to $P$, $\\frac{1}{2}mu^2 = mgH$. By conservation of mechanical energy, total energy $= \\frac{1}{2}mu^2 = \\text{KE}_Q + (-mgH) \\implies \\text{KE}_Q = \\frac{1}{2}mu^2 + mgH = mu^2$.'
+  },
+  {
+    id: '1A-Q9', section: '1A', num: '*Q9', marks: 1,
+    topic: 'Mechanics • Projectile Motion on an Inclined Plane',
+    stem: '$X$ and $Y$ are two points on an incline making an angle $\\theta$ with the horizontal. A particle projected horizontally from $X$ with speed $u$ lands at $Y$ as shown. Which expression correctly gives its time of flight from $X$ to $Y$? Neglect air resistance.',
+    diagram: '1A-9',
+    options: [
+      '$\\frac{u\\sin\\theta}{2g}$',
+      '$\\frac{u\\tan\\theta}{2g}$',
+      '$\\frac{2u\\sin\\theta}{g}$',
+      '$\\frac{2u\\tan\\theta}{g}$'
+    ],
+    answer: 'D', stat: '48%',
+    hint: 'Express horizontal displacement $x = ut$ and vertical downward displacement $y = \\frac{1}{2}gt^2$, then relate them using $\\tan\\theta = \\frac{y}{x}$.',
+    explanation: 'Horizontal displacement $x = ut$ and vertical displacement $y = \\frac{1}{2}gt^2$.<br>Since $Y$ lies on the incline of angle $\\theta$, $\\tan\\theta = \\frac{y}{x} = \\frac{\\frac{1}{2}gt^2}{ut} = \\frac{gt}{2u} \\implies t = \\frac{2u\\tan\\theta}{g}$.'
+  },
+  {
+    id: '1A-Q10', section: '1A', num: 'Q10', marks: 1,
+    topic: 'Mechanics • Moment of a Couple',
+    stem: 'Loosening a screw requires a pair of forces of $10\\text{ N}$ acting tangentially as shown in Figure (1). A suitable screwdriver with a handle of diameter $0.025\\text{ m}$ shown in Figure (2) is chosen. Estimate the magnitude of the pair of forces needed to act tangentially on the handle of the screwdriver.',
+    diagram: '1A-10',
+    options: ['2 N', '4 N', '5 N', '10 N'],
+    answer: 'A', stat: '58%',
+    hint: 'Equate the torque (moment of a couple) $\\tau = F \\times d$ required at the screw to that applied on the screwdriver handle.',
+    explanation: 'Required torque of couple $= 10\\text{ N} \\times 0.005\\text{ m} = 0.05\\text{ N m}$.<br>On the handle of diameter $0.025\\text{ m}$, $F \\times 0.025 = 0.05 \\implies F = \\frac{0.05}{0.025} = 2\\text{ N}$.'
+  },
+  {
+    id: '1A-Q11', section: '1A', num: '*Q11', marks: 1,
+    topic: 'Mechanics • Uniform Circular Motion',
+    stem: 'A car of weight $W$ travels with constant speed on a circular humpback bridge. At the moment when the car passes the top of the bridge, the normal reaction acting on it by the bridge is $R$. What is the centripetal force acting on the car at that moment?',
+    options: ['$W + R$', '$W - R$', '$W$', '$R$'],
+    answer: 'B', stat: '63%',
+    hint: 'At the top of the circular humpback bridge, the centre of curvature lies vertically below the car.',
+    explanation: 'The net downward force towards the centre of the circular arc provides the centripetal force: $F_c = W - R$.'
+  },
+  {
+    id: '1A-Q12', section: '1A', num: '*Q12', marks: 1,
+    topic: 'Mechanics • Newton’s Law of Gravitation',
+    stem: 'Two identical objects located at point $X$ and point $Y$ are at distances $r$ and $2r$ from the Earth’s centre. The weight of the object at point $X$ is $W$. What is the weight of the object at point $Y$?',
+    diagram: '1A-12',
+    options: ['0.25W', '0.5W', '0.75W', 'W'],
+    answer: 'A', stat: '77%',
+    hint: 'Apply Newton’s law of universal gravitation $F = \\frac{GMm}{r^2} \\propto \\frac{1}{r^2}$.',
+    explanation: 'Gravitational force (weight) obeys the inverse-square law $W \\propto \\frac{1}{r^2}$. At distance $2r$, $W_Y = \\frac{W}{2^2} = 0.25W$.'
+  },
+  {
+    id: '1A-Q13', section: '1A', num: 'Q13', marks: 1,
+    topic: 'Waves • Reflection in Plane Mirrors',
+    stem: 'A point object $O$ is placed in front of two plane mirrors $M_1$ and $M_2$ as shown. At which position(s) can an image be formed?',
+    diagram: '1A-13',
+    options: ['P, Q and R', 'Q and R only', 'R only', 'P only'],
+    answer: 'B', stat: '25%',
+    hint: 'Extend the plane of each mirror and locate the virtual image symmetrically across the mirror plane ($d_{\\text{image}} = d_{\\text{object}}$, perpendicular to the mirror). Check which mirrors face object $O$.',
+    explanation: 'Extend mirror $M_1$ (inclined at $45^\\circ$): object $O$ is $2$ grid units to the right of $M_1$’s lower edge, so its symmetrical reflection across $M_1$’s plane lies at $P$ (wait: check the reflecting surface orientation—the hatched back of $M_1$ faces top-left or bottom-right? The hatched side of $M_1$ is on the bottom-right, so $O$ is behind $M_1$!). Meanwhile, $M_2$ has its reflective front facing top-right toward $O$, forming the primary image at $R$, and multiple reflection across $M_1$ (whose front faces top-left) produces the image at $Q$. Hence images are formed at $Q$ and $R$ only.'
+  },
+  {
+    id: '1A-Q14', section: '1A', num: 'Q14', marks: 1,
+    topic: 'Waves • Refraction & Total Internal Reflection',
+    stem: 'The figure shows three media $X$, $Y$ and $Z$ separated by parallel boundaries. A light ray travelling from $X$ into $Y$ then undergoes total internal reflection at the boundary between $Y$ and $Z$. Arrange in descending order the speed of light in the respective media.',
+    diagram: '1A-14',
+    options: ['X, Y, Z', 'X, Z, Y', 'Y, Z, X', 'Z, X, Y'],
+    answer: 'D', stat: '50%',
+    hint: 'Compare refractive indices $n_X, n_Y, n_Z$ using Snell’s law and the condition for total internal reflection, then use $v = c/n$.',
+    explanation: 'From $X$ to $Y$, the ray bends towards the normal, so $n_Y > n_X$ ($\\sin\\theta_X > \\sin\\theta_Y$).<br>At the $Y\\text{–}Z$ boundary, TIR occurs at angle of incidence $\\theta_Y$, meaning $\\sin\\theta_Y > \\sin c_{YZ} = \\frac{n_Z}{n_Y}$.<br>Combining $\\frac{n_X}{n_Y} = \\frac{\\sin\\theta_Y}{\\sin\\theta_X} > \\sin\\theta_Y > \\frac{n_Z}{n_Y}$, we obtain $n_Y > n_X > n_Z$. Since $v = c/n$, the descending order of speed is $Z, X, Y$.'
+  },
+  {
+    id: '1A-Q15', section: '1A', num: 'Q15', marks: 1,
+    topic: 'Waves • Longitudinal Sound Waves',
+    stem: 'The graph shows the variation of the displacement of air particles from their equilibrium positions with distance for a sound wave at a certain instant. Displacement along the direction of wave propagation is taken to be positive. Which statement concerning the wave at that instant is correct?',
+    diagram: '1A-15',
+    options: [
+      'An air particle at P is momentarily at rest.',
+      'A rarefaction occurs at Q.',
+      'A compression occurs at R.',
+      'An air particle at R is moving with the greatest speed.'
+    ],
+    answer: 'B', stat: '58%',
+    hint: 'For a longitudinal wave with positive displacement to the right: particles just left of $Q$ have negative displacement (shifted left) and particles just right of $Q$ have positive displacement (shifted right).',
+    explanation: 'At $P$, particles to the left are displaced right ($+$) and particles to the right are displaced left ($-$), forming a compression.<br>At $Q$, particles to the left are displaced left ($-$) and particles to the right are displaced right ($+$), moving apart to form a rarefaction.<br>At $R$, displacement is at a negative maximum, so the particle is momentarily at rest (neither compression nor rarefaction).'
+  },
+  {
+    id: '1A-Q16', section: '1A', num: 'Q16', marks: 1,
+    topic: 'Waves • Superposition & Interference',
+    stem: 'In the ripple tank shown below, dippers $S_1$ and $S_2$ are vibrating in phase and generate water waves of wavelength $0.8\\text{ cm}$ towards each other at the same speed. For a particle $P$ at distances $6\\text{ cm}$ and $8\\text{ cm}$ from $S_1$ and $S_2$ respectively as shown, the amplitude of the waves reaching $P$ from $S_1$ is $1\\text{ mm}$ while that from $S_2$ is $2\\text{ mm}$. What is the amplitude of oscillation of $P$?',
+    diagram: '1A-16',
+    options: ['0 mm', '1 mm', '2 mm', '3 mm'],
+    answer: 'B', stat: '66%',
+    hint: 'Calculate the path difference $\\Delta = |S_2P - S_1P|$ in terms of wavelength $\\lambda = 0.8\\text{ cm}$ to determine whether constructive or destructive interference occurs.',
+    explanation: 'Path difference $\\Delta = 8\\text{ cm} - 6\\text{ cm} = 2.0\\text{ cm} = \\frac{2.0}{0.8}\\lambda = 2.5\\lambda$.<br>Since the sources are in phase and $\\Delta = (2 + \\frac{1}{2})\\lambda$, destructive interference occurs at $P$, giving resultant amplitude $= |2\\text{ mm} - 1\\text{ mm}| = 1\\text{ mm}$.'
+  },
+  {
+    id: '1A-Q17', section: '1A', num: '*Q17', marks: 1,
+    topic: 'Waves • Diffraction Grating',
+    stem: 'The light from a sodium lamp consists of two wavelengths $589.00\\text{ nm}$ and $589.59\\text{ nm}$. Find the angle between these two spectral lines in the second-order after the light passes through a diffraction grating of $600\\text{ lines per mm}$.',
+    options: ['0.058°', '0.041°', '0.022°', '0.021°'],
+    answer: 'A', stat: '64%',
+    hint: 'Use $d\\sin\\theta = n\\lambda$ with $n = 2$ and grating spacing $d = \\frac{10^{-3}\\text{ m}}{600}$. Compute $\\theta_2 - \\theta_1$ accurately without premature rounding.',
+    explanation: '$d = \\frac{10^{-3}}{600}\\text{ m} = 1.6667 \\times 10^{-6}\\text{ m}$.<br>For $\\lambda_1 = 589.00\\text{ nm}$: $\\sin\\theta_1 = \\frac{2 \\times 589.00 \\times 10^{-9}}{1.6667 \\times 10^{-6}} = 0.70680 \\implies \\theta_1 = 44.976^\\circ$.<br>For $\\lambda_2 = 589.59\\text{ nm}$: $\\sin\\theta_2 = \\frac{2 \\times 589.59 \\times 10^{-9}}{1.6667 \\times 10^{-6}} = 0.707508 \\implies \\theta_2 = 45.034^\\circ$.<br>Angle between lines $= 45.034^\\circ - 44.976^\\circ = 0.058^\\circ$.'
+  },
+  {
+    id: '1A-Q18', section: '1A', num: 'Q18', marks: 1,
+    topic: 'Waves • Double Slit vs. Diffraction Grating',
+    stem: 'In an experiment, monochromatic light is incident normally on a double slit and a diffraction grating placed in turn at the same position. The respective interference and diffraction patterns formed on the screen are observed. Which of the following statements about the patterns is/are correct?<br>(1) The fringe separation of the interference pattern is wider.<br>(2) The fringes of the diffraction pattern are sharper.<br>(3) The width of the whole diffraction pattern is wider.',
+    options: ['(1) only', '(2) only', '(1) and (3) only', '(2) and (3) only'],
+    answer: 'D', stat: '37%',
+    hint: 'A diffraction grating has many narrow slits with a much smaller slit spacing $d$ than a double slit ($a$). Recall $\\sin\\theta = n\\lambda/d$.',
+    explanation: '(1) Incorrect: A diffraction grating has a much smaller slit separation $d$ than a double slit, so its angular fringe separation is wider (the double-slit interference fringes are closer together).<br>(2) Correct: Multi-slit interference produces much sharper, brighter maxima.<br>(3) Correct: Because $d$ is very small, higher orders spread out over a wide angular range up to $90^\\circ$.'
+  },
+  {
+    id: '1A-Q19', section: '1A', num: '*Q19', marks: 1,
+    topic: 'Waves • Thin Convex Lens',
+    stem: 'An object is placed at a certain distance from a convex lens, the position of a screen is adjusted until a sharp image is formed. Given that the distances of the object and the image to the respective foci $F$ and $F’$ of the convex lens are $11.0\\text{ cm}$ and $40.1\\text{ cm}$ as shown, the focal length of the lens is',
+    diagram: '1A-19',
+    options: ['8.6 cm.', '17.3 cm.', '21.0 cm.', '25.9 cm.'],
+    answer: 'C', stat: '67%',
+    hint: 'Substitute $u = f + 11.0$ and $v = f + 40.1$ into the lens equation $\\frac{1}{u} + \\frac{1}{v} = \\frac{1}{f}$ (Newton’s form: $x_1 x_2 = f^2$).',
+    explanation: '$\\frac{1}{f + 11.0} + \\frac{1}{f + 40.1} = \\frac{1}{f} \\implies f(2f + 51.1) = (f + 11.0)(f + 40.1) \\implies f^2 = 11.0 \\times 40.1 = 441.1 \\implies f = 21.0\\text{ cm}$.'
+  },
+  {
+    id: '1A-Q20', section: '1A', num: 'Q20', marks: 1,
+    topic: 'Waves • Refraction of Ultrasound',
+    stem: 'A source in water emits a beam of ultrasound towards the water–air interface as shown. Which of the following statements is INCORRECT?',
+    diagram: '1A-20',
+    options: [
+      'The frequency of the refracted beam is the same as that of the incident beam.',
+      'The speed of the refracted beam becomes smaller.',
+      'The refracted beam leaving the interface bends towards the normal.',
+      'If the angle of incidence is large enough, total internal reflection may occur.'
+    ],
+    answer: 'D', stat: '46%',
+    hint: 'Unlike light, sound/ultrasound travels faster in water ($\\approx 1500\\text{ m s}^{-1}$) than in air ($\\approx 340\\text{ m s}^{-1}$).',
+    explanation: 'When ultrasound passes from water into air, its speed decreases ($v_{\\text{air}} < v_{\\text{water}}$), frequency remains unchanged, and the refracted ray bends towards the normal. Because the wave enters a slower medium, total internal reflection cannot occur (D is incorrect).'
+  },
+  {
+    id: '1A-Q21', section: '1A', num: 'Q21', marks: 1,
+    topic: 'Waves • Refraction Phenomena in Nature',
+    stem: 'Which of the following phenomena can be explained by the speed of waves being different in different media?<br>(1) echoes<br>(2) rainbows<br>(3) mirages',
+    options: ['(1) and (2) only', '(1) and (3) only', '(2) and (3) only', '(1), (2) and (3)'],
+    answer: 'C', stat: '62%',
+    hint: 'Distinguish between reflection of sound in air and refraction of light across media of different optical densities.',
+    explanation: '(1) Echoes are caused by the reflection of sound waves off a hard surface in the same medium (air).<br>(2) Rainbows involve dispersion/refraction of sunlight in water droplets.<br>(3) Mirages are caused by gradual refraction of light through air layers of different temperatures and refractive indices.'
+  },
+  {
+    id: '1A-Q22', section: '1A', num: 'Q22', marks: 1,
+    topic: 'Electricity & Magnetism • Electrostatics',
+    stem: 'Three light conducting spheres are suspended by nylon threads. Any two of them are found to attract each other when they are brought close to each other. Which conclusion below is correct?',
+    options: [
+      'All three spheres are charged.',
+      'Only one sphere is charged.',
+      'Only one sphere is uncharged and the other two carry like charges.',
+      'Only one sphere is uncharged and the other two carry unlike charges.'
+    ],
+    answer: 'D', stat: '78%',
+    hint: 'Two charged spheres attract only if they carry opposite charges, whereas a charged sphere attracts a neutral conductor by electrostatic induction.',
+    explanation: 'If all three were charged, by the pigeonhole principle at least two would carry like charges and repel each other. If only one were charged, the two neutral spheres would not attract each other. Thus two carry unlike charges (attracting each other) and the third is uncharged (attracted to both by induction).'
+  },
+  {
+    id: '1A-Q23', section: '1A', num: 'Q23', marks: 1,
+    topic: 'Electricity & Magnetism • Motion of Charge in Electric Field',
+    stem: 'A negatively charged particle $X$ enters an electric field with initial velocity $v$ perpendicular to the field lines as shown. Neglect the effects of gravity. Particle $X$ may move along',
+    diagram: '1A-23',
+    options: [
+      'PQ with uniform speed.',
+      'PQ with increasing speed.',
+      'PR with decreasing speed.',
+      'PR with increasing speed.'
+    ],
+    answer: 'D', stat: '63%',
+    hint: 'A negative charge experiences an electrostatic force $\\vec{F} = q\\vec{E}$ in the direction opposite to the electric field lines $\\vec{E}$.',
+    explanation: 'Since $X$ is negatively charged and $\\vec{E}$ points to the right, the electric force acts to the left. Thus $X$ accelerates horizontally to the left while maintaining constant upward velocity $v$, tracing parabolic path $PR$ with increasing speed ($\\sqrt{v^2 + (a_x t)^2}$).'
+  },
+  {
+    id: '1A-Q24', section: '1A', num: '*Q24', marks: 1,
+    topic: 'Electricity & Magnetism • Electric Field Superposition',
+    stem: 'Point charges $+Q$ and $-Q$ are fixed respectively at corners $P$ and $N$ of square $MNOP$ of side length $r$ as shown above. What is the electric field at $O$?',
+    diagram: '1A-24',
+    options: [
+      '$\\frac{\\sqrt{2}Q}{4\\pi\\varepsilon_0 r^2}$ along the direction from P to N',
+      '$\\frac{Q}{4\\pi\\varepsilon_0 r^2}$ along the direction from P to N',
+      '$\\frac{\\sqrt{2}Q}{4\\pi\\varepsilon_0 r^2}$ along the direction from N to P',
+      '$\\frac{Q}{4\\pi\\varepsilon_0 r^2}$ along the direction from N to P'
+    ],
+    answer: 'A', stat: '66%',
+    hint: 'Find the individual electric field vectors $\\vec{E}_P$ (away from $+Q$) and $\\vec{E}_N$ (towards $-Q$) at corner $O$, then add them vectorially.',
+    explanation: 'At $O$, $+Q$ at $P$ produces a downward field $E_P = \\frac{Q}{4\\pi\\varepsilon_0 r^2}$, and $-Q$ at $N$ produces a rightward field $E_N = \\frac{Q}{4\\pi\\varepsilon_0 r^2}$.<br>Their vector sum has magnitude $\\sqrt{E_P^2 + E_N^2} = \\frac{\\sqrt{2}Q}{4\\pi\\varepsilon_0 r^2}$ directed down-right (parallel to diagonal $P \\to N$).'
+  },
+  {
+    id: '1A-Q25', section: '1A', num: 'Q25', marks: 1,
+    topic: 'Electricity & Magnetism • Simple D.C. Circuits',
+    stem: 'A student tests an electric circuit by connecting a filament light bulb to a dry cell using two connecting wires. The bulb does not light up. Which of the following is certainly NOT a possible explanation?',
+    options: [
+      'The dry cell may be flat.',
+      'The circuit may be open due to a bad connection.',
+      'The dry cell may have its polarities connected the wrong way round.',
+      'The bulb may have blown.'
+    ],
+    answer: 'C', stat: '57%',
+    hint: 'Consider whether a filament light bulb is a polarized component.',
+    explanation: 'A filament light bulb is non-polar (purely resistive) and works identically regardless of the polarity of the dry cell. Therefore, reversing the dry cell’s polarities cannot prevent the bulb from lighting up.'
+  },
+  {
+    id: '1A-Q26', section: '1A', num: 'Q26', marks: 1,
+    topic: 'Electricity & Magnetism • Non-Ideal Voltmeter',
+    stem: 'In the circuit below, a voltage $V_0$ is applied across resistors of $0.1\\text{ M}\\Omega$ and $1\\text{ M}\\Omega$ connected in series. Voltmeters $V_1$ and $V_2$ are connected respectively across the two resistors as shown. $V_1$ is ideal while $V_2$ has an internal resistance of $1\\text{ M}\\Omega$. Estimate the ratio of the voltmeter readings $V_1 : V_2$.',
+    diagram: '1A-26',
+    options: ['5 : 1', '1 : 5', '10 : 1', '1 : 10'],
+    answer: 'B', stat: '51%',
+    hint: 'Voltmeter $V_2$ ($1\\text{ M}\\Omega$) is connected in parallel with the $1\\text{ M}\\Omega$ resistor, reducing the effective resistance of the right branch.',
+    explanation: 'Left branch effective resistance (with ideal $V_1$, $R_{V1} = \\infty$) $= 0.1\\text{ M}\\Omega$.<br>Right branch effective resistance $= (1\\text{ M}\\Omega \\parallel 1\\text{ M}\\Omega) = 0.5\\text{ M}\\Omega$.<br>In series, potential difference divides in proportion to effective resistance: $V_1 : V_2 = 0.1 : 0.5 = 1 : 5$.'
+  },
+  {
+    id: '1A-Q27', section: '1A', num: 'Q27', marks: 1,
+    topic: 'Electricity & Magnetism • Domestic Ring Circuit',
+    stem: 'The figure shows how lamps $L_1$, $L_2$ and $L_3$ are connected in the ring circuit of a house. There are some wrong connections in the circuit. If switches $S_2$ and $S_3$ are closed while switch $S_1$ remains open, which of the lamps will light up?',
+    diagram: '1A-27',
+    options: ['$L_2$ only', '$L_3$ only', '$L_2$ and $L_3$ only', 'none of them'],
+    answer: 'A', stat: '33%',
+    hint: 'Trace both terminals of each lamp ($L_1, L_2, L_3$) back to the Live and Neutral wires when $S_1$ is open and $S_2, S_3$ are closed.',
+    explanation: '• $L_1$: Right terminal is connected to Live, while left terminal goes to open switch $S_1$ (open circuit) $\\implies L_1$ is OFF.<br>• $L_2$: Left terminal goes via closed $S_2$ to the Live wire, and right terminal goes to the Neutral wire $\\implies L_2$ has $220\\text{ V}$ across it and lights UP.<br>• $L_3$: Left terminal goes via closed $S_3$ to the Neutral wire, and right terminal also goes to the Neutral wire ($0\\text{ V}$ across $L_3$) $\\implies L_3$ is OFF.'
+  },
+  {
+    id: '1A-Q28', section: '1A', num: 'Q28', marks: 1,
+    topic: 'Electricity & Magnetism • Magnetic Force on a Current Loop',
+    stem: 'The figure shows a rectangular coil connected in series with a dry cell and a switch through a pair of slip rings. The magnetic field between the two magnets is uniform and is perpendicular to the plane of the coil at the moment shown. When the switch is closed, the coil will',
+    diagram: '1A-28',
+    options: [
+      'remain at rest.',
+      'rotate in a clockwise direction continuously.',
+      'rotate in an anticlockwise direction continuously.',
+      'change the direction of rotation after turning through 180°.'
+    ],
+    answer: 'A', stat: '56%',
+    hint: 'Apply Fleming’s left-hand rule to the four sides of the rectangular coil when its plane is perpendicular to the magnetic field.',
+    explanation: 'Because the plane of the coil is perpendicular to the magnetic field, the magnetic forces on the four sides act radially outward (or inward) within the plane of the coil, producing zero turning moment (torque) about the axis of rotation. Thus the coil remains at rest.'
+  },
+  {
+    id: '1A-Q29', section: '1A', num: '*Q29', marks: 1,
+    topic: 'Electricity & Magnetism • Electromagnetic Induction',
+    stem: 'A student uses a search coil to measure the magnetic field of a permanent magnet. However, no reading is observed on the CRO connected to the search coil. Which of the following is the possible reason?',
+    options: [
+      'The magnet is not strong enough.',
+      'The magnetic field produced by the magnet is constant.',
+      'The sensitivity of the CRO is too low.',
+      'The size of the search coil is not large enough to pick up sufficient magnetic flux.'
+    ],
+    answer: 'B', stat: '53%',
+    hint: 'Recall Faraday’s law of electromagnetic induction: $\\varepsilon = -N\\frac{\\Delta\\Phi}{\\Delta t}$. A stationary search coil in a steady magnetic field experiences $\\Delta\\Phi = 0$.',
+    explanation: 'A search coil measures alternating magnetic fields by detecting induced e.m.f. proportional to $\\frac{d\\Phi}{dt}$. Because a permanent magnet produces a constant (d.c.) magnetic field, there is no change in magnetic flux through a stationary search coil and hence zero induced e.m.f.'
+  },
+  {
+    id: '1A-Q30', section: '1A', num: '*Q30', marks: 1,
+    topic: 'Electricity & Magnetism • Alternating Current Power',
+    stem: 'An electric iron works at its rated power of $1100\\text{ W}$ under a $50\\text{ Hz}$ a.c. mains of root-mean-square voltage $220\\text{ V}$. What power will it deliver when working under a $100\\text{ Hz}$ a.c. of root-mean-square voltage $110\\text{ V}$?',
+    options: ['275 W', '778 W', '550 W', '1100 W'],
+    answer: 'A', stat: '48%',
+    hint: 'An electric iron is a purely resistive heating appliance ($P = \\frac{V_{\\text{rms}}^2}{R}$), independent of frequency $f$.',
+    explanation: 'For a resistive load, average power $P = \\frac{V_{\\text{rms}}^2}{R} \\propto V_{\\text{rms}}^2$ (independent of frequency).<br>When $V_{\\text{rms}}$ is halved from $220\\text{ V}$ to $110\\text{ V}$, $P = 1100 \\times \\left(\\frac{110}{220}\\right)^2 = 1100 \\times \\frac{1}{4} = 275\\text{ W}$.'
+  },
+  {
+    id: '1A-Q31', section: '1A', num: 'Q31', marks: 1,
+    topic: 'Radioactivity & Nuclear Energy • Activity',
+    stem: 'A radioactive source undergoes decay such that $300$ nuclides have decayed in $1\\text{ minute}$. Its activity is',
+    options: ['0.2 Bq.', '5 Bq.', '300 Bq.', '18000 Bq.'],
+    answer: 'B', stat: '59%',
+    hint: 'Activity $A$ (in becquerels, $\\text{Bq}$) is the number of decays per second ($1\\text{ Bq} = 1\\text{ s}^{-1}$).',
+    explanation: '$A = \\frac{\\Delta N}{\\Delta t} = \\frac{300}{60\\text{ s}} = 5\\text{ Bq}$.'
+  },
+  {
+    id: '1A-Q32', section: '1A', num: 'Q32', marks: 1,
+    topic: 'Radioactivity & Nuclear Energy • Radioactive Decay Series',
+    stem: 'Radium-226 undergoes a series of $\\alpha$ and $\\beta^-$ decays before finally becomes a stable nuclide. Referring to the plot of mass number against atomic number below, which nuclides, $W$, $X$, $Y$ and $Z$, cannot be possible members in the decay series of radium-226?',
+    diagram: '1A-32',
+    options: ['W and X', 'W and Y', 'Z and X', 'Z and Y'],
+    answer: 'B', stat: '65%',
+    hint: 'Each $\\alpha$ decay changes $(A, Z) \\to (A - 4, Z - 2)$, while each $\\beta^-$ decay changes $(A, Z) \\to (A, Z + 1)$. Notice that $A$ can only decrease in multiples of $4$!',
+    explanation: 'Starting from $^{226}_{88}\\text{Ra}$:<br>• Mass number $A$ must satisfy $A = 226 - 4n$ (i.e., $226, 222, 218, 214, \\dots$). Thus $Y$ ($A = 216$) is impossible.<br>• For $A = 218$, exactly $2$ $\\alpha$ decays must have occurred, reducing $Z$ to $88 - 4 = 84$. Subsequent $\\beta^-$ decays can only increase $Z$ ($84, 85, 86\\dots$), so $X$ ($86, 218$) is possible, whereas $W$ ($83, 218$) is impossible. (And $Z$ at $(82, 214)$ comes from $3\\alpha + 2\\beta^-$). Hence $W$ and $Y$ cannot be members.'
+  },
+  {
+    id: '1A-Q33', section: '1A', num: '*Q33', marks: 1,
+    topic: 'Radioactivity & Nuclear Energy • Mass-Energy Equivalence',
+    stem: 'In the following nuclear reaction, nuclide $X$ and $Y$ fuse to form nuclide $Z$ under suitable conditions and the amount of energy released is $7.16\\text{ MeV}$:<br>$$X + Y \\longrightarrow Z$$<br>The total mass of $X$ and $Y$ is',
+    options: [
+      '0.00385 u less than the mass of Z.',
+      '0.00385 u more than the mass of Z.',
+      '0.00769 u less than the mass of Z.',
+      '0.00769 u more than the mass of Z.'
+    ],
+    answer: 'D', stat: '72%',
+    hint: 'Energy is released when total mass decreases ($\\Delta E = \\Delta m c^2$, where $1\\text{ u} \\equiv 931\\text{ MeV}$).',
+    explanation: 'Mass defect $\\Delta m = \\frac{7.16\\text{ MeV}}{931\\text{ MeV u}^{-1}} = 0.00769\\text{ u}$. Since energy is released, the reactants ($X + Y$) have $0.00769\\text{ u}$ more mass than the product ($Z$).'
+  },
+
+  // PAPER 2 SECTION C MC (Q.3.1 - Q.3.8)
+  {
+    id: '2C-Q1', section: '2C', num: 'Q.3.1', marks: 1,
+    topic: 'Energy & Use of Energy • Illuminance',
+    stem: 'In a room of dimensions $d \\times d \\times d$, identical point light sources, $P$, $Q$, $R$ and $S$, are located at the four corners of the ceiling as shown. The luminous flux of each source is $\\Phi$. Find the illuminance around point $X$ on the floor in the middle of the room. Neglect reflections from the walls of the room.',
+    diagram: '2C-1',
+    options: [
+      '$\\frac{\\Phi}{\\pi d^2} \\times \\left(\\frac{3}{2}\\right)^{\\frac{1}{2}}$',
+      '$\\frac{\\Phi}{\\pi d^2} \\times \\left(\\frac{3}{2}\\right)^{\\frac{3}{2}}$',
+      '$\\frac{\\Phi}{\\pi d^2} \\times \\left(\\frac{2}{3}\\right)^{\\frac{1}{2}}$',
+      '$\\frac{\\Phi}{\\pi d^2} \\times \\left(\\frac{2}{3}\\right)^{\\frac{3}{2}}$'
+    ],
+    answer: 'D', stat: '39%',
+    hint: 'Find the slant distance $r$ from each ceiling corner to the centre $X$ of the floor, and use $E = 4 \\times \\frac{\\Phi}{4\\pi r^2}\\cos\\theta$ where $\\cos\\theta = \\frac{d}{r}$.',
+    explanation: 'Horizontal distance from $X$ to any corner $= \\frac{\\sqrt{2}}{2}d$.<br>Slant distance $r = \\sqrt{d^2 + \\left(\\frac{\\sqrt{2}}{2}d\\right)^2} = \\sqrt{\\frac{3}{2}}d$, and $\\cos\\theta = \\frac{d}{r} = \\left(\\frac{2}{3}\\right)^{1/2}$.<br>Total illuminance from 4 sources: $E = 4 \\times \\frac{\\Phi}{4\\pi r^2}\\cos\\theta = \\frac{\\Phi}{\\pi \\left(\\frac{3}{2}d^2\\right)}\\left(\\frac{2}{3}\\right)^{1/2} = \\frac{\\Phi}{\\pi d^2}\\left(\\frac{2}{3}\\right)^{3/2}$.'
+  },
+  {
+    id: '2C-Q2', section: '2C', num: 'Q.3.2', marks: 1,
+    topic: 'Energy & Use of Energy • Microwave Ovens',
+    stem: 'The end-use energy efficiency of microwave ovens is high because<br>(1) microwaves only heat up the food without heating up the utensil directly.<br>(2) microwaves do not heat up the nearby air much.<br>(3) no energy is lost as heat in the circuit of the microwaves-generating component.',
+    options: ['(1) and (2) only', '(1) and (3) only', '(2) and (3) only', '(1), (2) and (3)'],
+    answer: 'A', stat: '65%',
+    hint: 'Microwaves penetrate food and agitate polar water molecules directly, whereas the magnetron circuit itself still generates waste heat.',
+    explanation: '(1) Correct: Microwaves pass through glass/ceramic/plastic utensils and directly excite water/fat molecules inside the food.<br>(2) Correct: Nearby air is not heated directly.<br>(3) Incorrect: The magnetron and high-voltage transformer dissipate significant heat (requiring a cooling fan).'
+  },
+  {
+    id: '2C-Q3', section: '2C', num: 'Q.3.3', marks: 1,
+    topic: 'Energy & Use of Energy • Building Envelope & OTTV',
+    stem: 'Which of the following arrangements can reduce the Overall Thermal Transfer Value (OTTV) of a building envelope?<br>(1) using air-conditioners which are more energy-saving<br>(2) using glass windows with low-emissivity coating<br>(3) using building materials with greater U-value',
+    options: ['(1) only', '(2) only', '(1) and (3) only', '(2) and (3) only'],
+    answer: 'B', stat: '62%',
+    hint: 'OTTV measures the average rate of heat gain per unit area through the building envelope (walls and windows), independent of the indoor air-conditioning plant.',
+    explanation: '(1) Incorrect: Air-conditioner COP affects cooling electricity consumption, not the heat gain through the building envelope (OTTV).<br>(2) Correct: Low-e glass reflects infra-red radiation and reduces solar/thermal heat gain.<br>(3) Incorrect: Greater U-value means higher thermal transmittance and greater heat conduction into the building.'
+  },
+  {
+    id: '2C-Q4', section: '2C', num: 'Q.3.4', marks: 1,
+    topic: 'Energy & Use of Energy • Solar Photovoltaic Panels',
+    stem: 'When incident sunlight makes an angle of $20^\\circ$ to the normal of a solar panel, the electric power generated is $100\\text{ W}$. Assuming that the efficiency of the solar panel remains unchanged, find the electric power generated if the sunlight makes an angle of $30^\\circ$ to the normal of the panel and its intensity is reduced by $10\\%$.',
+    diagram: '2C-4',
+    options: [
+      '$100 \\times \\frac{\\sin 30^\\circ}{\\sin 20^\\circ} \\times 0.1\\text{ W}$',
+      '$100 \\times \\frac{\\cos 30^\\circ}{\\cos 20^\\circ} \\times 0.1\\text{ W}$',
+      '$100 \\times \\frac{\\sin 30^\\circ}{\\sin 20^\\circ} \\times 0.9\\text{ W}$',
+      '$100 \\times \\frac{\\cos 30^\\circ}{\\cos 20^\\circ} \\times 0.9\\text{ W}$'
+    ],
+    answer: 'D', stat: '81%',
+    hint: 'Incident solar power on a panel of area $A$ is $P_{\\text{in}} = I A \\cos\\theta$. A $10\\%$ reduction in intensity means $I’ = 0.9 I$.',
+    explanation: 'Since $P_{\\text{out}} = \\eta I A \\cos\\theta \\propto I \\cos\\theta$, we have $\\frac{P’}{100} = \\frac{0.9 I \\cos 30^\\circ}{I \\cos 20^\\circ} \\implies P’ = 100 \\times \\frac{\\cos 30^\\circ}{\\cos 20^\\circ} \\times 0.9\\text{ W}$.'
+  },
+  {
+    id: '2C-Q5', section: '2C', num: 'Q.3.5', marks: 1,
+    topic: 'Energy & Use of Energy • Composite Wall U-Value',
+    stem: 'The figure shows a $3\\text{ m} \\times 3\\text{ m}$ wall made of concrete of thickness $0.1\\text{ m}$ and having a $1\\text{ m} \\times 1\\text{ m}$ glass window of thickness $0.01\\text{ m}$. The thermal conductivities of concrete and glass are $0.8\\text{ W m}^{-1}\\text{ K}^{-1}$ and $1.3\\text{ W m}^{-1}\\text{ K}^{-1}$ respectively. Find the overall thermal transmittance (U-value) of the wall.',
+    diagram: '2C-5',
+    options: [
+      '20 W m⁻² K⁻¹',
+      '22 W m⁻² K⁻¹',
+      '3 W m⁻² K⁻¹',
+      '116 W m⁻² K⁻¹'
+    ],
+    answer: 'B', stat: '49%',
+    hint: 'Calculate $U_c = \\kappa_c / d_c$ for concrete ($A_c = 8\\text{ m}^2$) and $U_g = \\kappa_g / d_g$ for glass ($A_g = 1\\text{ m}^2$), then take the area-weighted average $U_{\\text{overall}} = \\frac{U_c A_c + U_g A_g}{A_{\\text{total}}}$.',
+    explanation: '$U_{\\text{concrete}} = \\frac{0.8}{0.1} = 8\\text{ W m}^{-2}\\text{ K}^{-1}$ over $A_c = 9 - 1 = 8\\text{ m}^2$.<br>$U_{\\text{glass}} = \\frac{1.3}{0.01} = 130\\text{ W m}^{-2}\\text{ K}^{-1}$ over $A_g = 1\\text{ m}^2$.<br>$U_{\\text{overall}} = \\frac{8 \\times 8 + 130 \\times 1}{9} = \\frac{194}{9} = 21.56 \\approx 22\\text{ W m}^{-2}\\text{ K}^{-1}$.'
+  },
+  {
+    id: '2C-Q6', section: '2C', num: 'Q.3.6', marks: 1,
+    topic: 'Energy & Use of Energy • Coefficient of Performance (COP)',
+    stem: 'Air-conditioners $P$ and $Q$ below operate respectively to cool two identical rooms under the same environmental conditions. If $P$ takes $400\\text{ s}$ to cool down the room, estimate the time required for $Q$ to cool down the other room to the same extent.',
+    table: {
+      headers: ['air-conditioner', 'input power / kW', 'coefficient of performance (COP)'],
+      rows: [
+        ['P', '1.6', '2.2'],
+        ['Q', '2.0', '1.9']
+      ]
+    },
+    options: ['688 s', '432 s', '371 s', '276 s'],
+    answer: 'C', stat: '66%',
+    hint: 'Cooling capacity $= P_{\\text{in}} \\times \\text{COP}$, and total heat removed $Q_C = (P_{\\text{in}} \\times \\text{COP}) \\cdot t$ is the same for both identical rooms.',
+    explanation: 'Cooling capacity of $P = 1.6 \\times 2.2 = 3.52\\text{ kW}$.<br>Cooling capacity of $Q = 2.0 \\times 1.9 = 3.80\\text{ kW}$.<br>Equating heat removed: $3.80 \\times t_Q = 3.52 \\times 400 \\implies t_Q = \\frac{1408}{3.80} = 370.5 \\approx 371\\text{ s}$.'
+  },
+  {
+    id: '2C-Q7', section: '2C', num: 'Q.3.7', marks: 1,
+    topic: 'Energy & Use of Energy • Wind Turbine Power & Efficiency',
+    stem: 'Wind turbines $P$ and $Q$ below deliver roughly the same electric power output when they operate under the conditions tabulated. The overall efficiency of electric power generation',
+    table: {
+      headers: ['wind turbine', 'blade length / m', 'wind speed / m s⁻¹ (blowing normally to the turbine)'],
+      rows: [
+        ['P', '23', '6.2'],
+        ['Q', '15', '8.0']
+      ]
+    },
+    options: [
+      'is roughly the same for both turbines.',
+      'is larger for P.',
+      'is larger for Q.',
+      'of the turbines cannot be compared as the maximum power available for tapping from the wind is not the same.'
+    ],
+    answer: 'C', stat: '52%',
+    hint: 'Compare the available wind power $P_{\\text{wind}} = \\frac{1}{2}\\rho (\\pi r^2) v^3 \\propto r^2 v^3$ for $P$ and $Q$.',
+    explanation: 'For $P$: $r_P^2 v_P^3 = 23^2 \\times 6.2^3 = 529 \\times 238.33 \\approx 1.26 \\times 10^5$.<br>For $Q$: $r_Q^2 v_Q^3 = 15^2 \\times 8.0^3 = 225 \\times 512 = 1.152 \\times 10^5$.<br>Since $Q$ taps less wind power ($P_{\\text{in}, Q} < P_{\\text{in}, P}$) to deliver the same electric power output, $Q$ has a larger overall efficiency $\\eta = P_{\\text{out}} / P_{\\text{in}}$.'
+  },
+  {
+    id: '2C-Q8', section: '2C', num: 'Q.3.8', marks: 1,
+    topic: 'Energy & Use of Energy • Pressurised Water Reactor (PWR)',
+    stem: 'What are the functions of pressurised water in the core of a pressurised water reactor?<br>(1) It acts as a moderator.<br>(2) It acts as a coolant.<br>(3) It turns into steam and drives the turbine.',
+    options: ['(1) and (2) only', '(1) and (3) only', '(2) and (3) only', '(1), (2) and (3)'],
+    answer: 'A', stat: '44%',
+    hint: 'In a PWR, the primary circuit water is kept under high pressure so that it remains liquid and does not boil inside the reactor core.',
+    explanation: '(1) Correct: Light water slows down fast neutrons (acts as a moderator).<br>(2) Correct: It transfers thermal energy from the reactor core to the heat exchanger / steam generator.<br>(3) Incorrect: High pressure prevents the primary water from boiling; water in a separate secondary loop boils into steam to drive the turbine.'
+  }
+];
+
+// ============================================================================
+// 3. STRUCTURED QUESTIONS GENERATOR (12 PAPER 1B + 1 PAPER 2C = 13 QUESTIONS)
+// ============================================================================
+let paramSeed = 0; // 0 = exact 2025 HKDSE official numbers; >0 = randomized variants
+
+function buildStructuredQuestions(seed) {
+  // Helper for pseudo-random reproducible parameter variations
+  const rand = (base, deltas) => seed === 0 ? base : deltas[(seed - 1) % deltas.length];
+
+  // Q1 parameters
+  const mWater = rand(0.4, [0.35, 0.45, 0.50]);
+  const tFinal = rand(93, [92, 94, 91]);
+  const H_ans = +(4200 * mWater * (100 - tFinal) / (tFinal - 23)).toFixed(1);
+
+  // Q2 parameters
+  const vx = rand(2, [2.5, 3.0, 1.5]);
+  const vy = rand(5, [6.0, 4.5, 5.5]);
+  const mBead = 0.01;
+  const tFlight = +(2 * vy / 9.81).toFixed(2);
+  const keTop = +(0.5 * mBead * vx * vx).toFixed(4);
+
+  // Q3 parameters
+  const v0_3 = rand(-10, [-8, -12, -10]);
+  const v10_3 = rand(15, [12, 18, 15]);
+  const mObj3 = rand(0.4, [0.5, 0.4, 0.6]);
+  const tStop3 = +((-v0_3 * 10) / (v10_3 - v0_3)).toFixed(1);
+  const pos10_3 = +(0.5 * (v0_3 + v10_3) * 10).toFixed(1);
+  const force3 = +(mObj3 * (v10_3 - v0_3) / 10).toFixed(2);
+
+  // Q6 parameters
+  const vDist6 = rand(60, [75, 60, 90]);
+  const mag6 = rand(3, [4, 3, 2]);
+  const uDist6 = +(vDist6 / mag6).toFixed(1);
+  const fLens6 = +((uDist6 * vDist6) / (uDist6 + vDist6)).toFixed(1);
+
+  // Q7 parameters
+  const V7 = rand(3.5, [4.2, 3.5, 2.8]);
+  const I0_7 = +(V7 / 5.0).toFixed(2);
+  const Rtotal0_7 = +(V7 / I0_7).toFixed(1);
+  const I30_7 = rand(0.25, [0.30, 0.25, 0.20]);
+  const dR7 = +((V7 / I30_7) - Rtotal0_7).toFixed(1);
+
+  // Q8 parameters
+  const N8 = rand(100, [120, 100, 150]);
+  const phiMax8 = rand(2.70e-4, [3.60e-4, 2.70e-4, 4.50e-4]);
+  const B8 = +(phiMax8 / 9.00e-4).toFixed(3);
+  const emf8 = +((N8 * phiMax8) / 0.01).toFixed(2);
+
+  // Q9 parameters
+  const pSpace9 = rand(2.75e-10, [3.00e-10, 2.75e-10, 2.50e-10]);
+  const TSpace9 = +((pSpace9 * 6.02e23) / (1.00e11 * 8.31)).toFixed(0);
+
+  // Q10 parameters
+  const L10_cm = rand(90, [120, 90, 75]);
+  const f1_10 = rand(100, [90, 100, 120]);
+  const lam1_10 = +((L10_cm / 100) / 1.5).toFixed(2);
+  const lam2_10 = +((L10_cm / 100) / 2.0).toFixed(3);
+  const f2_10 = +(f1_10 * 4 / 3).toFixed(1);
+
+  // Q11 parameters
+  const coalMass11 = rand(4.5e6, [5.0e6, 4.5e6, 4.0e6]);
+  const Pout11 = rand(680, [720, 680, 600]);
+  const Ein11_MJ = +(coalMass11 * 32).toExponential(2);
+  const Eout11_MJ = +(Pout11 * 86400).toExponential(2);
+  const eff11 = +((Pout11 * 86400) / (coalMass11 * 32) * 100).toFixed(1);
+  const I11 = +((Pout11 * 1e6) / 400e3).toFixed(0);
+  const Ploss11_kW = +((I11 * I11 * 2.90e-8 * 160e3) / 1000).toFixed(1);
+
+  // Q12 parameters
+  const cpm12 = rand(6.0, [5.0, 6.0, 7.2]);
+  const k12 = +(Math.log(2) / 5730);
+  const age12 = +(-Math.log(cpm12 / 13.6) / k12).toFixed(0);
+
+  // Paper 2C Q.3 parameters
+  const area2C = rand(70, [80, 70, 60]);
+  const U2C = 12.5;
+  const Q_outside_MJ = +(U2C * area2C * ((24 - 20) + (32 - 20)) * 12 * 3600 / 1e6).toFixed(1);
+  const Q_remove_2C = rand(6.45e8, [7.20e8, 6.45e8, 5.80e8]);
+  const kWh_2C = +((Q_remove_2C * 0.3) / 3.6e6).toFixed(2);
+  const cost_2C = +(kWh_2C * 1.4).toFixed(2);
+  const P_led_2C = rand(1500, [2000, 1500, 1800]);
+  const cap_kW_2C = +((P_led_2C * 0.6 + U2C * area2C * (32 - 20)) / 1000).toFixed(2);
+
+  return [
+    {
+      id: '1B-Q1', section: '1B', num: 'Q1', marks: 5,
+      topic: 'Heat & Gases • Calorimetry & Thermal Radiation',
+      stem: `An empty glass cup is placed on a table under room temperature of $23^\\circ\\text{C}$. $${(mWater * 1000).toFixed(0)}\\text{ g}$ of water at $100^\\circ\\text{C}$ is poured into the cup. After a moment, the temperature of water in the cup is found to be $${tFinal}^\\circ\\text{C}$.<br>(Given: specific heat capacity of water $= 4200\\text{ J kg}^{-1}\\,^\\circ\\text{C}^{-1}$)`,
+      subparts: [
+        {
+          label: '(a) State a cause for the drop of water temperature other than heat loss to the surrounding air. (1 mark)',
+          type: 'keyword',
+          placeholder: 'e.g. glass cup absorbs heat',
+          keywords: ['glass', 'cup', 'absorb', 'heat', 'thermal'],
+          modelAnswer: 'The glass cup absorbs thermal energy from the hot water / Heat is lost to the glass cup. (1A)'
+        },
+        {
+          label: '(b) Estimate the heat capacity $H$, in $\\text{J }^\\circ\\text{C}^{-1}$, of the glass cup. (2 marks)',
+          type: 'number',
+          target: H_ans,
+          tol: Math.max(3, H_ans * 0.025),
+          unit: 'J °C⁻¹',
+          principleOptions: ['Energy conservation: mcΔT_water = HΔT_cup', 'Specific latent heat: E = ml', 'Ideal gas law: pV = nRT'],
+          correctPrinciple: 'Energy conservation: mcΔT_water = HΔT_cup',
+          modelAnswer: `$4200 \\times ${mWater} \\times (100 - ${tFinal}) = H \\times (${tFinal} - 23) \\implies H = ${H_ans}\\text{ J }^\\circ\\text{C}^{-1}$ (1M + 1A)`
+        },
+        {
+          label: '(c)(i) What is the kind of electromagnetic waves, other than visible light, mainly emitted from this cup of hot water? (1 mark)',
+          type: 'keyword',
+          placeholder: 'e.g. infra-red radiation',
+          keywords: ['infra', 'ir', 'thermal'],
+          modelAnswer: 'Infra-red (radiation) / thermal radiation. (1A)'
+        },
+        {
+          label: '(c)(ii) Name a device in daily life which makes use of this kind of electromagnetic waves. (1 mark)',
+          type: 'keyword',
+          placeholder: 'e.g. remote control / IR thermometer',
+          keywords: ['remote', 'thermometer', 'camera', 'night', 'sensor', 'heater', 'cooker', 'oven'],
+          modelAnswer: 'Remote control / infra-red (IR) thermometer / night vision camera. (1A)'
+        }
+      ],
+      hint: 'Apply energy conservation $m_w c_w \\Delta T_w = H_{\\text{cup}} \\Delta T_{\\text{cup}}$. Warm bodies near room/boiling temperatures emit predominantly infra-red radiation.'
+    },
+    {
+      id: '1B-Q2', section: '1B', num: 'Q2', marks: 6,
+      topic: 'Mechanics • Projectile Motion & Relative Velocity',
+      stem: `A trolley is moving on a horizontal surface with a constant velocity of $${vx}\\text{ m s}^{-1}$. At time $t = 0\\text{ s}$, a small bead of mass $0.01\\text{ kg}$ is projected upwards with a vertical speed of $${vy}\\text{ m s}^{-1}$ from a device $P$ mounted on the trolley as shown. Neglect air resistance.`,
+      diagram: '1B-2',
+      params: { vx, vy },
+      subparts: [
+        {
+          label: '*(a) Find the time taken, $t$, for the bead to travel back to the level of projection. (2 marks)',
+          type: 'number',
+          target: tFlight,
+          tol: 0.03,
+          unit: 's',
+          principleOptions: ['s = ut + ½at² (vertical motion)', 'v² = u² + 2as', 'F = ma'],
+          correctPrinciple: 's = ut + ½at² (vertical motion)',
+          modelAnswer: `$s_y = u_y t + \\frac{1}{2}a_y t^2 \\implies 0 = ${vy}t + \\frac{1}{2}(-9.81)t^2 \\implies t = ${tFlight}\\text{ s}$ (1M + 1A)`
+        },
+        {
+          label: '(b) What is the kinetic energy of the bead at its maximum height? (2 marks)',
+          type: 'number',
+          target: keTop,
+          tol: Math.max(0.002, keTop * 0.03),
+          unit: 'J',
+          principleOptions: ['KE = ½mv_x² (horizontal velocity remains constant)', 'KE = 0 at maximum height', 'PE = mgh'],
+          correctPrinciple: 'KE = ½mv_x² (horizontal velocity remains constant)',
+          modelAnswer: `At maximum height, vertical speed $= 0$, horizontal speed $= ${vx}\\text{ m s}^{-1}$.<br>$\\text{KE} = \\frac{1}{2}(0.01)(${vx})^2 = ${keTop}\\text{ J}$ (1M + 1A)`
+        },
+        {
+          label: '*(c) When the bead falls back to the level of projection, it is just above device $P$ as shown. Explain why the bead does not fall behind or beyond device $P$ at that moment. (2 marks)',
+          type: 'keyword',
+          placeholder: 'Explain using horizontal velocity & distance',
+          keywords: ['horizontal', 'same', 'velocity', 'speed', 'distance'],
+          modelAnswer: 'The bead and the trolley have the same constant horizontal velocity and thus travel the same horizontal distance within the same time interval $t$. (1A + 1A)'
+        }
+      ],
+      hint: 'Horizontal and vertical motions are independent. At maximum height, $v_y = 0$, but the bead still moves horizontally at $v_x = ' + vx + '\\text{ m s}^{-1}$.'
+    },
+    {
+      id: '1B-Q3', section: '1B', num: 'Q3', marks: 6,
+      topic: 'Mechanics • Velocity-Time Graph & Newton’s 2nd Law',
+      stem: `An object $K$ of mass $${mObj3}\\text{ kg}$ moving on a horizontal surface is acted upon by a horizontal constant net force such that it passes point $O$ at time $t = 0\\text{ s}$. Its velocity–time graph is shown below, taking to the right as positive ($+$).`,
+      diagram: '1B-3',
+      params: { v0: v0_3, v10: v10_3 },
+      subparts: [
+        {
+          label: `(a) Briefly describe the motion of the object from $t = 0\\text{ s}$ to $t = ${tStop3}\\text{ s}$. (2 marks)`,
+          type: 'keyword',
+          placeholder: 'Direction, deceleration, and momentary stop',
+          keywords: ['left', 'decelerat', 'slow', 'stop', 'rest'],
+          modelAnswer: `The object is moving to the left with constant deceleration and momentarily stops at $t = ${tStop3}\\text{ s}$. (1A + 1A)`
+        },
+        {
+          label: '(b) Find the position of the object at $t = 10\\text{ s}$ (displacement to the right of $O$, in m). (2 marks)',
+          type: 'number',
+          target: pos10_3,
+          tol: 0.5,
+          unit: 'm (to the right of O)',
+          principleOptions: ['Displacement = signed area under v–t graph', 'Acceleration = slope of v–t graph', 'Momentum p = mv'],
+          correctPrinciple: 'Displacement = signed area under v–t graph',
+          modelAnswer: `$s = \\text{area under } v\\text{–}t\\text{ graph} = \\frac{1}{2}(${v0_3})(${tStop3}) + \\frac{1}{2}(${v10_3})(10 - ${tStop3}) = ${pos10_3}\\text{ m}$ to the right of $O$. (1M + 1A)`
+        },
+        {
+          label: `(c) Find the magnitude of the net force acting on the object at $t = ${tStop3}\\text{ s}$. (2 marks)`,
+          type: 'number',
+          target: force3,
+          tol: 0.05,
+          unit: 'N',
+          principleOptions: ['F_net = ma (with a = Δv / Δt)', 'F_net = 0 when v = 0', 'Work W = Fs'],
+          correctPrinciple: 'F_net = ma (with a = Δv / Δt)',
+          modelAnswer: `$a = \\frac{${v10_3} - (${v0_3})}{10 - 0} = ${((v10_3 - v0_3) / 10).toFixed(2)}\\text{ m s}^{-2}$; $F_{\\text{net}} = ma = ${mObj3} \\times ${((v10_3 - v0_3) / 10).toFixed(2)} = ${force3}\\text{ N}$ (towards right). (1M + 1A)`
+        }
+      ],
+      hint: 'Even when an object is momentarily at rest ($v = 0$), its acceleration $a = \\frac{\\Delta v}{\\Delta t}$ is non-zero because velocity is changing continuously.'
+    },
+    {
+      id: '1B-Q4', section: '1B', num: '*Q4', marks: 4,
+      topic: 'Mechanics • Uniform Circular Motion (Clock Second Hand)',
+      stem: 'A large clock facing upwards is placed horizontally on a table as shown. A small piece of plasticine $Q$ rests on the steadily rotating second hand of the clock.',
+      diagram: '1B-4',
+      subparts: [
+        {
+          label: '*(a) Find the angular speed $\\omega$, in $\\text{rad s}^{-1}$, of the second hand of the clock. (1 mark)',
+          type: 'number',
+          target: 0.105,
+          tol: 0.003,
+          unit: 'rad s⁻¹',
+          principleOptions: ['ω = 2π / T (with T = 60 s)', 'v = rω', 'f = 1 / T'],
+          correctPrinciple: 'ω = 2π / T (with T = 60 s)',
+          modelAnswer: `$\\omega = \\frac{2\\pi}{60} = \\frac{\\pi}{30} \\approx 0.105\\text{ rad s}^{-1}$ (1A)`
+        },
+        {
+          label: '*(b) Name the horizontal force acting on plasticine $Q$ (drawn dashed towards the centre of the clock in the free-body diagram). (1 mark)',
+          type: 'keyword',
+          placeholder: 'e.g. friction',
+          keywords: ['friction', 'adhesive', 'adhesion'],
+          modelAnswer: 'Friction (pointing horizontally towards the centre of the clock). Accept: adhesive force. (1A)'
+        },
+        {
+          label: '*(c) A student claims that the centripetal force required for $Q$ will become smaller if it is placed nearer to the centre of the clock. Explain briefly whether this claim is correct or not. (2 marks)',
+          type: 'keyword',
+          placeholder: 'Use Fc = mω²r; smaller r -> smaller Fc (correct)',
+          keywords: ['correct', 'smaller', 'r', 'radius', 'distance'],
+          modelAnswer: 'The required centripetal force is $F_c = m\\omega^2 r$, where $r$ is the distance of plasticine $Q$ from the centre. As $m$ and $\\omega$ are constant, smaller $r$ gives smaller $F_c$. The claim is correct. (1A + 1A)'
+        }
+      ],
+      hint: 'The second hand completes one full revolution ($2\\pi\\text{ rad}$) in $60\\text{ s}$. Static friction provides the inward centripetal force $F_c = m\\omega^2 r$.'
+    },
+    {
+      id: '1B-Q5', section: '1B', num: 'Q5', marks: 4,
+      topic: 'Mechanics • Newton’s Third Law & Collision Experiment',
+      stem: 'You are given two trolleys $A$ and $B$ (with mass of trolley $A$ being larger), which can run freely on a smooth straight horizontal runway. Each trolley has a force sensor mounted on it and the two sensors are connected to a computer interface to record the time variation of force (force towards the right is registered as positive).<br><br>A student claims that when two objects collide, the less massive object experiences a larger force of collision. Describe how you would conduct an experiment to investigate the forces acting between the trolleys during collision, describe the expected force–time graphs ($0$ to $0.1\\text{ s}$), and explain briefly.',
+      diagram: '1B-5',
+      subparts: [
+        {
+          label: '(a) Experimental procedure: how do you initiate the collision and record data? (1 mark)',
+          type: 'keyword',
+          placeholder: 'Switch on interface/data-logger and push trolley A to collide with B',
+          keywords: ['push', 'collide', 'record', 'interface', 'data'],
+          modelAnswer: 'With the computer interface switched on for data recording (force towards the right taken as positive), give trolley $A$ a push and let it collide head-on with trolley $B$. (1A)'
+        },
+        {
+          label: '(b) Expected force–time graphs ($0$ to $0.1\\text{ s}$): how do the curves for $F_A$ and $F_B$ compare? (2 marks)',
+          type: 'keyword',
+          placeholder: 'Symmetric pulses: F_B positive, F_A negative, equal magnitude',
+          keywords: ['symmetric', 'opposite', 'equal', 'negative', 'positive', 'mirror'],
+          modelAnswer: 'Two symmetric pulses from $t = 0\\text{ s}$ to $0.10\\text{ s}$: $F_B$ is positive (above the time axis) and $F_A$ is negative (below the time axis), equal in magnitude at every instant. (2A)'
+        },
+        {
+          label: '(c) Physics explanation & verdict on the student’s claim: (1 mark)',
+          type: 'keyword',
+          placeholder: 'Action-reaction pair / Newton’s 3rd law -> claim is incorrect',
+          keywords: ['third', '3rd', 'action', 'reaction', 'equal', 'incorrect', 'wrong'],
+          modelAnswer: 'The force acting on $B$ ($F_B$) is always equal in magnitude and opposite in direction to that acting on $A$ ($F_A$) as they form an action-and-reaction pair (Newton’s 3rd law). Thus the student’s claim is incorrect. (1A)'
+        }
+      ],
+      hint: 'Regardless of unequal masses, internal collision forces between two bodies obey Newton’s Third Law at every instant of contact.'
+    },
+    {
+      id: '1B-Q6', section: '1B', num: 'Q6', marks: 8,
+      topic: 'Waves • Thin Lens Smartphone Projector',
+      stem: `A student builds a smartphone projector as shown in Figure 6.1. It consists of a paper box with a lens $L$ in front and a movable smartphone support inside. The position of the smartphone can be adjusted until a sharp image $AB$ is formed on a wall $${vDist6}\\text{ cm}$ from lens $L$, with magnification $m = ${mag6}$.`,
+      diagram: '1B-6',
+      params: { v: vDist6 },
+      subparts: [
+        {
+          label: '(a) What kind of lens is used? Explain briefly. (2 marks)',
+          type: 'keyword',
+          placeholder: 'Convex lens; only convex lens forms a real image',
+          keywords: ['convex', 'converging', 'real', 'screen', 'wall'],
+          modelAnswer: 'Convex (converging) lens, because only a convex lens can form a real image (captured on a wall/screen). (1A + 1A)'
+        },
+        {
+          label: '(b)(i) Find the object distance $u$ (distance of smartphone display $O$ from lens $L$, in cm). (1 mark)',
+          type: 'number',
+          target: uDist6,
+          tol: 0.5,
+          unit: 'cm',
+          principleOptions: ['m = v / u', '1/u + 1/v = 1/f', 'n = sin i / sin r'],
+          correctPrinciple: 'm = v / u',
+          modelAnswer: `By $m = \\frac{v}{u} \\implies \\frac{${vDist6}}{u} = ${mag6} \\implies u = ${uDist6}\\text{ cm}$. (1A)`
+        },
+        {
+          label: '(b)(ii) Describe the two standard construction rays drawn from the tip of object $O$ to image tip $A$. (2 marks)',
+          type: 'keyword',
+          placeholder: 'Ray through optical centre & ray parallel to principal axis passing through F',
+          keywords: ['optical centre', 'centre', 'parallel', 'focus', 'principal'],
+          modelAnswer: '(1) A ray passing straight through the optical centre of lens $L$ undeviated to $A$. (2) A ray parallel to the principal axis refracted through the principal focus $F’$ to $A$. (2A)'
+        },
+        {
+          label: '(b)(iii) Hence, or otherwise, find the focal length $f$ of lens $L$ (in cm). (1 mark)',
+          type: 'number',
+          target: fLens6,
+          tol: 0.5,
+          unit: 'cm',
+          principleOptions: ['1/f = 1/u + 1/v', 'f = u + v', 'f = v - u'],
+          correctPrinciple: '1/f = 1/u + 1/v',
+          modelAnswer: `$\\frac{1}{f} = \\frac{1}{${uDist6}} + \\frac{1}{${vDist6}} \\implies f = ${fLens6}\\text{ cm}$. (1A)`
+        },
+        {
+          label: '(c) If the separation between lens $L$ and the wall is slightly increased, state the adjustment to be made so as to restore a sharp image on the wall. (1 mark)',
+          type: 'keyword',
+          placeholder: 'Move smartphone closer to lens L',
+          keywords: ['closer', 'nearer', 'towards'],
+          modelAnswer: 'Move/adjust the support (smartphone) closer to lens $L$ (so $u$ decreases as $v$ increases). (1A)'
+        },
+        {
+          label: '(d) Suggest a way to minimise unwanted reflections inside the box. (1 mark)',
+          type: 'keyword',
+          placeholder: 'Paint the inside of the box black',
+          keywords: ['black', 'dark', 'matt'],
+          modelAnswer: 'The box should be painted dull black inside. (1A)'
+        }
+      ],
+      hint: 'A real image projected onto a wall must be inverted and formed by a convex lens. As $v$ increases, $\\frac{1}{u} = \\frac{1}{f} - \\frac{1}{v}$ increases, so $u$ decreases.'
+    },
+    {
+      id: '1B-Q7', section: '1B', num: 'Q7', marks: 6,
+      topic: 'Electricity & Magnetism • Resistance Wire & Circuit Analysis',
+      stem: `The circuit shown in Figure 7.1 measures the current $I$ at different lengths $l$ of a resistance wire using a movable jockey. The power supply of negligible internal resistance delivers a voltage of $${V7}\\text{ V}$ in series with a $4.7\\,\\Omega$ resistor. At $l = 0\\text{ cm}$ (jockey at $A$), $I = ${I0_7}\\text{ A}$. At $l = 30\\text{ cm}$ (jockey at $C$), $I = ${I30_7}\\text{ A}$.`,
+      diagram: '1B-7',
+      params: { V: V7 },
+      subparts: [
+        {
+          label: '(a) What is the function of the $4.7\\,\\Omega$ resistor in this experiment? (1 mark)',
+          type: 'keyword',
+          placeholder: 'Protect ammeter / limit current',
+          keywords: ['protect', 'limit', 'overheat', 'short'],
+          modelAnswer: 'To protect the ammeter / limit the current in the circuit / ensure the circuit does not overheat. (1A)'
+        },
+        {
+          label: '(b)(i) When the jockey is placed at point $A$ ($l = 0$), find the resistance of the whole circuit. (2 marks)',
+          type: 'number',
+          target: Rtotal0_7,
+          tol: 0.1,
+          unit: 'Ω',
+          principleOptions: ['R = V / I', 'R = ρl / A', 'P = I²R'],
+          correctPrinciple: 'R = V / I',
+          modelAnswer: `$R = \\frac{V}{I} = \\frac{${V7}}{${I0_7}} = ${Rtotal0_7}\\,\\Omega$ ($> 4.7\\,\\Omega$). (1M + 1A)`
+        },
+        {
+          label: '(b)(ii) Compare this value with $4.7\\,\\Omega$ and account for the difference. (1 mark)',
+          type: 'keyword',
+          placeholder: 'Resistance of ammeter / connecting wires / contact resistance',
+          keywords: ['ammeter', 'contact', 'wire', 'internal'],
+          modelAnswer: 'The extra resistance ($0.3\\,\\Omega$) may be due to the resistance of the ammeter, connecting wires, or contact resistances. (1A)'
+        },
+        {
+          label: '(c) When the jockey is moved from point $A$ to point $C$ where $l = 30\\text{ cm}$, find the increase in resistance of the circuit. (2 marks)',
+          type: 'number',
+          target: dR7,
+          tol: 0.3,
+          unit: 'Ω',
+          principleOptions: ['ΔR = (V / I_C) − R_total(0)', 'ΔR = R_1 + R_2', '1/R = 1/R_1 + 1/R_2'],
+          correctPrinciple: 'ΔR = (V / I_C) − R_total(0)',
+          modelAnswer: `At $l = 30\\text{ cm}$, $I = ${I30_7}\\text{ A}$.<br>$\\Delta R = R_{AC} = \\frac{${V7}}{${I30_7}} - ${Rtotal0_7} = ${dR7}\\,\\Omega$. (1M + 1A)`
+        }
+      ],
+      hint: 'At $l = 0$, the resistance wire contributes $0\\,\\Omega$, yet $R_{\\text{total}} = V/I$ exceeds $4.7\\,\\Omega$ because real ammeters and contacts have non-zero resistance.'
+    },
+    {
+      id: '1B-Q8', section: '1B', num: '*Q8', marks: 6,
+      topic: 'Electricity & Magnetism • Magnetic Flux & Faraday’s Law',
+      stem: `A rectangular coil, with $N = ${N8}$ turns and each turn of area $9.00 \\times 10^{-4}\\text{ m}^2$, is placed in a uniform magnetic field of strength $B$. Initially ($\theta = 0^\circ$) the plane containing the coil is parallel to the magnetic field. The maximum magnetic flux through each turn of the coil is $${phiMax8.toExponential(2)}\\text{ Wb}$.`,
+      diagram: '1B-8',
+      subparts: [
+        {
+          label: '*(a) Describe the variation of magnetic flux $\\Phi$ through each turn when the coil rotates steadily from $\\theta = 0^\\circ$ to $360^\\circ$. (2 marks)',
+          type: 'keyword',
+          placeholder: 'Sinusoidal curve: 0 at 0°, max at 90°, 0 at 180°, min at 270°, 0 at 360°',
+          keywords: ['sin', '90', '180', '270', '360', 'zero', 'maximum'],
+          modelAnswer: 'Sinusoidal curve $\\Phi = \\Phi_{\\max}\\sin\\theta$: starts at $0$ at $0^\\circ$, reaches $+\\Phi_{\\max}$ at $90^\\circ$, returns to $0$ at $180^\\circ$, reaches $-\\Phi_{\\max}$ at $270^\\circ$, and returns to $0$ at $360^\\circ$. (2A)'
+        },
+        {
+          label: '*(b)(i) Determine the magnetic field strength $B$ (unit: $\\text{T}$). (2 marks)',
+          type: 'number',
+          target: B8,
+          tol: 0.01,
+          unit: 'T',
+          principleOptions: ['Φ_max = B A', 'F = BIl', 'B = μ_0 I / (2πr)'],
+          correctPrinciple: 'Φ_max = B A',
+          modelAnswer: `$\\Phi_{\\max} = BA \\cos 0^\\circ \\implies B = \\frac{${phiMax8.toExponential(2)}}{9.00 \\times 10^{-4}} = ${B8}\\text{ T}$ (1M + 1A)`
+        },
+        {
+          label: '*(b)(ii) Calculate the average induced e.m.f. $\\varepsilon$ in the coil when it is rotated from $\\theta = 0^\\circ$ to $90^\\circ$ in $0.01\\text{ s}$. (2 marks)',
+          type: 'number',
+          target: emf8,
+          tol: 0.05,
+          unit: 'V',
+          principleOptions: ['ε = N ΔΦ / Δt', 'ε = Blv', 'V_s / V_p = N_s / N_p'],
+          correctPrinciple: 'ε = N ΔΦ / Δt',
+          modelAnswer: `$\\varepsilon = \\left|-N\\frac{\\Delta\\Phi}{\\Delta t}\\right| = ${N8} \\times \\frac{${phiMax8.toExponential(2)} - 0}{0.01} = ${emf8}\\text{ V}$ (1M + 1A)`
+        }
+      ],
+      hint: 'When the plane of the coil is parallel to $\\vec{B}$ ($\\theta = 0^\\circ$), no field lines pass through the loop ($\\Phi = 0$). At $\\theta = 90^\\circ$, the plane is perpendicular to $\\vec{B}$ ($\\Phi = BA$).'
+    },
+    {
+      id: '1B-Q9', section: '1B', num: 'Q9', marks: 6,
+      topic: 'Heat & Gases • Ideal Gas Law & Kinetic Theory',
+      stem: `An ideal gas is at temperature $0^\\circ\\text{C}$ ($273\\text{ K}$) and pressure $1.01 \\times 10^5\\text{ N m}^{-2}$.<br>(Given: $R = 8.31\\text{ J mol}^{-1}\\text{ K}^{-1}$, $N_A = 6.02 \\times 10^{23}\\text{ mol}^{-1}$)`,
+      subparts: [
+        {
+          label: '*(a)(i) Find the volume $V$ of one mole of the gas (in $\\text{m}^3$). (2 marks)',
+          type: 'number',
+          target: 0.0225,
+          tol: 0.0005,
+          unit: 'm³',
+          principleOptions: ['pV = nRT', 'E = mcΔT', 'pV = ⅓Nmc²'],
+          correctPrinciple: 'pV = nRT',
+          modelAnswer: `$pV = nRT \\implies (1.01 \\times 10^5)V = 1 \\times 8.31 \\times 273 \\implies V = 2.25 \\times 10^{-2}\\text{ m}^3$ (1M + 1A)`
+        },
+        {
+          label: '(a)(ii) Find the number of molecules in $1\\text{ m}^3$ of the gas under the conditions given. (2 marks)',
+          type: 'number',
+          target: 2.68e25,
+          tol: 0.05e25,
+          unit: 'm⁻³',
+          principleOptions: ['N / V = N_A / V_m', 'N = n / N_A', 'E_K = 3RT / (2N_A)'],
+          correctPrinciple: 'N / V = N_A / V_m',
+          modelAnswer: `$\\text{Number density} = \\frac{N_A}{V_m} = \\frac{6.02 \\times 10^{23}}{2.246 \\times 10^{-2}} = 2.68 \\times 10^{25}\\text{ m}^{-3}$ (1M + 1A)`
+        },
+        {
+          label: `*(b) At a certain location above the Earth in space where the pressure is $${pSpace9.toExponential(2)}\\text{ N m}^{-2}$, $1\\text{ m}^3$ of the gas contains about $1.00 \\times 10^{11}$ molecules. Assuming the gas is ideal, estimate the temperature at the location (in $\\text{K}$). (2 marks)`,
+          type: 'number',
+          target: Number(TSpace9),
+          tol: 3,
+          unit: 'K',
+          principleOptions: ['pV = (N / N_A) R T', 'p = ρgh', 'E = lΔm'],
+          correctPrinciple: 'pV = (N / N_A) R T',
+          modelAnswer: `$pV = \\left(\\frac{N}{N_A}\\right)RT \\implies (${pSpace9.toExponential(2)})(1) = \\left(\\frac{1.00 \\times 10^{11}}{6.02 \\times 10^{23}}\\right)(8.31)T \\implies T = ${TSpace9}\\text{ K}$ (1M + 1A)`
+        }
+      ],
+      hint: 'Convert Celsius to Kelvin ($T = 273\\text{ K}$) and express number of moles as $n = N / N_A$.'
+    },
+    {
+      id: '1B-Q10', section: '1B', num: 'Q10', marks: 12,
+      topic: 'Waves • Stationary Waves on a String & Musical Harmonics',
+      stem: `(a) A student uses the set-up in Figure 10.1 to investigate stationary waves on a stretched string. When the frequency of the vibrator is set at $${f1_10}\\text{ Hz}$, a stationary wave with $3$ loops ($1.5$ wavelengths) is formed between the vibrator and the stand, which are $${L10_cm}\\text{ cm}$ apart. Particles $X$ (at the first antinode) and $Y$ (in the third loop) are at maximum upward displacement at the moment shown.<br>(b) A guitar and a violin play a note of the same fundamental frequency $f_1$, where the $n^{\\text{th}}$ harmonic has frequency $n f_1$.`,
+      diagram: '1B-10',
+      params: { L: L10_cm },
+      subparts: [
+        {
+          label: '(a)(i) State the total number of nodes (N) and antinodes (A) along the string between the vibrator and stand. (2 marks)',
+          type: 'keyword',
+          placeholder: 'e.g. 4 nodes and 3 antinodes',
+          keywords: ['4', '3', 'node', 'antinode'],
+          modelAnswer: '4 nodes (N) and 3 antinodes (A). (2A)'
+        },
+        {
+          label: '(a)(ii) Compare the oscillations of $X$ and $Y$ in terms of their amplitude and phase. (2 marks)',
+          type: 'keyword',
+          placeholder: 'X has larger amplitude than Y; X and Y are in phase',
+          keywords: ['larger', 'greater', 'in phase', 'same phase'],
+          modelAnswer: 'Particle $X$ vibrates with a larger amplitude than particle $Y$, while they are vibrating in phase (both in odd-numbered loops). (1A + 1A)'
+        },
+        {
+          label: `(a)(iii) Describe the shape of the string just after $t = \\frac{3}{4}T$ (i.e. $${(0.75 / f1_10).toFixed(4)}\\text{ s}$). (1 mark)`,
+          type: 'keyword',
+          placeholder: 'Straight horizontal line at equilibrium position',
+          keywords: ['straight', 'horizontal', 'flat', 'equilibrium'],
+          modelAnswer: 'The string is a straight horizontal line along the equilibrium position. (1A)'
+        },
+        {
+          label: '(a)(iv) If the frequency of the vibrator is increased gradually, at what frequency will the next stationary wave pattern be observed (in Hz)? (2 marks)',
+          type: 'number',
+          target: Number(f2_10),
+          tol: 2,
+          unit: 'Hz',
+          principleOptions: ['v = fλ (4 loops -> λ₂ = L / 2)', 'f₂ = 2 f₁', 'T = 1 / f'],
+          correctPrinciple: 'v = fλ (4 loops -> λ₂ = L / 2)',
+          modelAnswer: `$\\lambda_1 = \\frac{${(L10_cm / 100).toFixed(2)}}{1.5} = ${lam1_10}\\text{ m}$; next pattern has $4$ loops ($2\\lambda_2 = L$), so $\\lambda_2 = ${lam2_10}\\text{ m}$.<br>$f_2 = f_1 \\frac{\\lambda_1}{\\lambda_2} = ${f1_10} \\times \\frac{4}{3} = ${f2_10}\\text{ Hz}$. (1M + 1A)`
+        },
+        {
+          label: '(b)(i) How many loops (antinodes) are formed on the string for the 2nd harmonic? (1 mark)',
+          type: 'number',
+          target: 2,
+          tol: 0,
+          unit: 'loops',
+          principleOptions: ['n-th harmonic has n loops', 'n-th harmonic has n+1 loops', 'n-th harmonic has 2n loops'],
+          correctPrinciple: 'n-th harmonic has n loops',
+          modelAnswer: '2 loops (with 1 node in the middle and 2 nodes at the fixed ends). (1A)'
+        },
+        {
+          label: '(b)(ii) Explain why different musical instruments give different sound qualities (timbre). (2 marks)',
+          type: 'keyword',
+          placeholder: 'Relative strengths/amplitudes of harmonics combine into different waveforms',
+          keywords: ['harmonic', 'amplitude', 'strength', 'proportion', 'waveform', 'superimpose'],
+          modelAnswer: 'The relative strengths (amplitudes) and proportions of the harmonics differ among instruments; when these harmonics superimpose, they produce different resultant waveforms. (1A + 1A)'
+        },
+        {
+          label: '(b)(iii) State TWO main differences between the waves on a vibrating guitar string and the sound waves produced by it (besides wavelength and speed). (2 marks)',
+          type: 'keyword',
+          placeholder: 'Stationary vs travelling; transverse vs longitudinal; energy confined vs transferred',
+          keywords: ['stationary', 'travelling', 'transverse', 'longitudinal', 'energy'],
+          modelAnswer: 'Any TWO: (1) Stationary wave vs. travelling wave; (2) Transverse wave vs. longitudinal wave; (3) Energy confined in the string vs. energy transferred through air. (2A)'
+        }
+      ],
+      hint: 'Particles in the 1st and 3rd loops of a stationary wave oscillate in phase, whereas adjacent loops (1st and 2nd) oscillate in anti-phase.'
+    },
+    {
+      id: '1B-Q11', section: '1B', num: 'Q11', marks: 12,
+      topic: 'Electricity & Magnetism • Power Generation & High-Voltage A.C. Transmission',
+      stem: `A coal-fired power plant consumes $${coalMass11.toExponential(1)}\\text{ kg}$ of coal per day to generate electric power at an average rate of $${Pout11}\\text{ MW}$ (burning $1\\text{ kg}$ coal releases $32\\text{ MJ}$). Transmission cables at $400\\text{ kV}$ carry this power over a total cable length of $160\\text{ km}$ (resistance $2.90 \\times 10^{-8}\\,\\Omega\\text{ m}^{-1}$).`,
+      subparts: [
+        {
+          label: '(a)(i) Find the daily energy input (in $\\text{MJ}$). (2 marks)',
+          type: 'number',
+          target: Number(Ein11_MJ),
+          tol: Number(Ein11_MJ) * 0.02,
+          unit: 'MJ',
+          principleOptions: ['E_in = mass × calorific value', 'P = IV', 'E = ½mv²'],
+          correctPrinciple: 'E_in = mass × calorific value',
+          modelAnswer: `$E_{\\text{in}} = (${coalMass11.toExponential(1)}) \\times 32 = ${Ein11_MJ}\\text{ MJ}$ (1M + 1A)`
+        },
+        {
+          label: '(a)(ii) Find the electrical energy produced per day (in $\\text{MJ}$). (2 marks)',
+          type: 'number',
+          target: Number(Eout11_MJ),
+          tol: Number(Eout11_MJ) * 0.02,
+          unit: 'MJ',
+          principleOptions: ['E_out = P × t (with t = 86400 s)', 'E_out = I²Rt', 'E_out = mgh'],
+          correctPrinciple: 'E_out = P × t (with t = 86400 s)',
+          modelAnswer: `$E_{\\text{out}} = ${Pout11}\\text{ MW} \\times (24 \\times 3600\\text{ s}) = ${Eout11_MJ}\\text{ MJ}$ (1M + 1A)`
+        },
+        {
+          label: '(a)(iii) Estimate the efficiency of this power plant (in %). (2 marks)',
+          type: 'number',
+          target: Number(eff11),
+          tol: 0.8,
+          unit: '%',
+          principleOptions: ['η = (E_out / E_in) × 100%', 'η = (E_in / E_out) × 100%', 'η = P_loss / P_out'],
+          correctPrinciple: 'η = (E_out / E_in) × 100%',
+          modelAnswer: `$\\text{Efficiency} = \\frac{${Eout11_MJ}}{${Ein11_MJ}} \\times 100\\% = ${eff11}\\%$ (1M + 1A)`
+        },
+        {
+          label: '(b)(i) Estimate the current in the $400\\text{ kV}$ transmission cables (in $\\text{A}$). (2 marks)',
+          type: 'number',
+          target: Number(I11),
+          tol: 10,
+          unit: 'A',
+          principleOptions: ['I = P / V', 'I = V / R', 'I = Q / t'],
+          correctPrinciple: 'I = P / V',
+          modelAnswer: `$I = \\frac{P}{V} = \\frac{${Pout11} \\times 10^6}{400 \\times 10^3} = ${I11}\\text{ A}$ (1M + 1A)`
+        },
+        {
+          label: '(b)(ii) Estimate the power loss (in $\\text{kW}$) in the transmission cables. (2 marks)',
+          type: 'number',
+          target: Number(Ploss11_kW),
+          tol: 0.3,
+          unit: 'kW',
+          principleOptions: ['P_loss = I² R_cable', 'P_loss = V² / R_cable', 'P_loss = VI'],
+          correctPrinciple: 'P_loss = I² R_cable',
+          modelAnswer: `$R = 2.90 \\times 10^{-8} \\times 160 \\times 10^3 = 4.64\\,\\Omega$; $P_{\\text{loss}} = I^2 R = (${I11})^2 \\times 4.64 = ${Ploss11_kW}\\text{ kW}$ (1M + 1A)`
+        },
+        {
+          label: '*(b)(iii) Explain why a.c. is preferred for electric power transmission. (2 marks)',
+          type: 'keyword',
+          placeholder: 'Stepped up/down by transformers; high voltage lowers current and reduces I²R loss',
+          keywords: ['transformer', 'step', 'voltage', 'current', 'loss'],
+          modelAnswer: 'Only a.c. voltage can be stepped up (and stepped down) efficiently using transformers. High-voltage transmission requires a much smaller current ($I = P/V$), which reduces $I^2R$ power loss in the cables significantly. (1A + 1A)'
+        }
+      ],
+      hint: 'Always use $P_{\\text{loss}} = I^2 R$ (NOT $V^2/R$ with the $400\\text{ kV}$ line voltage!) because $400\\text{ kV}$ is the supply voltage, not the voltage drop across the cables.'
+    },
+    {
+      id: '1B-Q12', section: '1B', num: 'Q12', marks: 9,
+      topic: 'Radioactivity & Nuclear Energy • Carbon-14 Dating & Mass Spectrometry',
+      stem: `Carbon-14 ($^{14}_6\\text{C}$) decays into stable nitrogen-14 ($^{14}_7\\text{N}$) with a half-life of $5730\\text{ years}$. $1\\text{ g}$ of fresh wood gives a count rate of $13.6\\text{ cpm}$, whereas $1\\text{ g}$ of an ancient wood sample gives $${cpm12}\\text{ cpm}$. In an accelerator mass spectrometer, $^{12}\\text{C}^{+1}$ and $^{14}\\text{C}^{+1}$ ions enter a uniform magnetic field at the same speed.`,
+      diagram: '1B-12',
+      subparts: [
+        {
+          label: '(a)(i) Write the nuclear decay equation for carbon-14 ($^{14}_6\\text{C} \\to \\dots$). (1 mark)',
+          type: 'keyword',
+          placeholder: 'e.g. 14_7 N + 0_-1 e (beta-)',
+          keywords: ['14', '7', 'n', 'e', 'β', 'beta'],
+          modelAnswer: '$^{14}_6\\text{C} \\longrightarrow {}^{14}_7\\text{N} + {}^0_{-1}\\text{e}$ (or $\\beta^-$) (1A)'
+        },
+        {
+          label: '*(a)(ii) Find the decay constant $k$ (in $\\text{yr}^{-1}$) of carbon-14. (2 marks)',
+          type: 'number',
+          target: 1.21e-4,
+          tol: 0.03e-4,
+          unit: 'yr⁻¹',
+          principleOptions: ['k = ln(2) / t_½', 'A = kN', 'N = N_0 e^(-kt)'],
+          correctPrinciple: 'k = ln(2) / t_½',
+          modelAnswer: `$k = \\frac{\\ln 2}{t_{1/2}} = \\frac{\\ln 2}{5730} = 1.21 \\times 10^{-4}\\text{ yr}^{-1}$ (1M + 1A)`
+        },
+        {
+          label: '*(a)(iii) Estimate the age of the ancient wood sample (in years). (2 marks)',
+          type: 'number',
+          target: Number(age12),
+          tol: 80,
+          unit: 'years',
+          principleOptions: ['A = A_0 e^(-kt)', 'A = A_0 (1 - kt)', 't = (A_0 / A) × t_½'],
+          correctPrinciple: 'A = A_0 e^(-kt)',
+          modelAnswer: `$${cpm12} = 13.6\\,e^{-(1.21 \\times 10^{-4})t} \\implies t = ${age12}\\text{ years}$ (1M + 1A)`
+        },
+        {
+          label: '(b)(i) Both carbon-14 and carbon-12 are isotopes of carbon. What is meant by “isotopes”? (1 mark)',
+          type: 'keyword',
+          placeholder: 'Same atomic number (protons), different mass number (neutrons)',
+          keywords: ['same', 'proton', 'atomic', 'different', 'neutron', 'mass'],
+          modelAnswer: 'Isotopes are atoms of the same element having the same atomic number (number of protons) but different mass numbers (numbers of neutrons). (1A)'
+        },
+        {
+          label: '*(b)(ii) Compare the radius of curvature of the path of $^{14}\\text{C}^{+1}$ ions with that of $^{12}\\text{C}^{+1}$ ions in Figure 12.1. (1 mark)',
+          type: 'keyword',
+          placeholder: 'Larger radius (bends less sharply)',
+          keywords: ['larger', 'bigger', 'greater', 'wider', 'less'],
+          modelAnswer: '$r = \\frac{mv}{Bq} \\propto m$, so $^{14}\\text{C}^{+1}$ ions follow a circular arc of larger radius (bending less sharply, as shown by the dashed red curve in Figure 12.1). (1A)'
+        },
+        {
+          label: '(b)(iii) Explain why the speed of the ions remains unchanged after passing through the magnetic field. (2 marks)',
+          type: 'keyword',
+          placeholder: 'Magnetic force perpendicular to velocity -> no work done',
+          keywords: ['perpendicular', 'normal', '90', 'work'],
+          modelAnswer: 'As the magnetic force acting on a moving carbon ion is always perpendicular to its velocity (direction of motion), no work is done on the ions (so kinetic energy and speed remain constant). (1A + 1A)'
+        }
+      ],
+      hint: 'Magnetic force $\\vec{F} = q\\vec{v} \\times \\vec{B}$ acts as a centripetal force perpendicular to $\\vec{v}$, changing only direction, never speed.'
+    },
+
+    // PAPER 2 SECTION C STRUCTURED QUESTION (Q.3)
+    {
+      id: '2C-Q3', section: '2C', num: 'Q.3', marks: 10,
+      topic: 'Energy & Use of Energy • Indoor Vertical Farming & Building Heat Transfer',
+      stem: `Indoor vertical farming is suitable for urban areas where land is limited. Figure 3.1 shows a container modified into a vertical farming system ($\\text{surface area} = ${area2C}\\text{ m}^2$, $U\\text{-value} = 12.5\\text{ W m}^{-2}\\text{ K}^{-1}$, negligible floor heat transfer). Interior temperature is maintained at $20^\\circ\\text{C}$. From 8:00 a.m. to 8:00 p.m. ($12\\text{ h}$), LEDs ($${P_led_2C}\\text{ W}$, $60\\%$ becomes heat) are ON and exterior temperature is $32^\\circ\\text{C}$. From 8:00 p.m. to 8:00 a.m. ($12\\text{ h}$), LEDs are OFF and exterior temperature is $24^\\circ\\text{C}$.`,
+      diagram: '2C-Q3',
+      subparts: [
+        {
+          label: '(a)(i) State TWO reasons why light emitting diodes (LEDs) are preferred to be used as grow lights rather than fluorescent tube lamps (FTLs). (2 marks)',
+          type: 'keyword',
+          placeholder: 'Directional light, higher efficiency, longer lifetime, no mercury, specific wavelength',
+          keywords: ['direction', 'efficien', 'life', 'mercury', 'toxic', 'wavelength', 'colour'],
+          modelAnswer: 'Any TWO: (1) LEDs emit directional light towards the plants whereas FTLs emit in all directions; (2) LEDs have higher energy efficiency; (3) LEDs have longer lifetime; (4) LEDs contain no toxic mercury; (5) LEDs emitting specific wavelengths/colours are available. (2A)'
+        },
+        {
+          label: '(a)(ii) Taking into account energy efficiency, state which lighting system is best for growing green leaf plants: (I) green LEDs, (II) red and blue LEDs, or (III) full spectrum (white) LEDs. (1 mark)',
+          type: 'keyword',
+          placeholder: '(II) Red and blue LEDs',
+          keywords: ['ii', 'red', 'blue'],
+          modelAnswer: '(II) Red and blue LEDs (since green leaves reflect green light and absorb red and blue wavelengths for photosynthesis). (1A)'
+        },
+        {
+          label: '(b)(i) Estimate the total thermal energy gain from outside the container during this 24-hour period (in $\\text{MJ}$). (2 marks)',
+          type: 'number',
+          target: Number(Q_outside_MJ),
+          tol: 4,
+          unit: 'MJ',
+          principleOptions: ['Q = U A ΔT t (summed over day and night)', 'Q = mcΔT', 'P = ½ρAv³'],
+          correctPrinciple: 'Q = U A ΔT t (summed over day and night)',
+          modelAnswer: `$Q_{\\text{outside}} = 12.5 \\times ${area2C} \\times [(24 - 20) + (32 - 20)] \\times (12 \\times 3600) = ${Q_outside_MJ}\\text{ MJ}$ (1M + 1A)`
+        },
+        {
+          label: `(b)(ii) Given that the air-conditioning system consumes $0.3\\text{ J}$ of electrical energy for removing $1\\text{ J}$ of thermal energy, estimate the cost of electricity per day if it removes $${Q_remove_2C.toExponential(2)}\\text{ J}$ in 24 hours ($\\$1.4\\text{ per kW h}$). (2 marks)`,
+          type: 'number',
+          target: Number(cost_2C),
+          tol: 0.4,
+          unit: 'HK$',
+          principleOptions: ['E_elec = 0.3 Q_rem; 1 kW h = 3.6 MJ', 'E_elec = Q_rem / 0.3', 'Cost = Power × 24'],
+          correctPrinciple: 'E_elec = 0.3 Q_rem; 1 kW h = 3.6 MJ',
+          modelAnswer: `$E_{\\text{elec}} = \\frac{${Q_remove_2C.toExponential(2)} \\times 0.3}{3.6 \\times 10^6} = ${kWh_2C}\\text{ kW h} \\implies \\text{Cost} = ${kWh_2C} \\times 1.4 = \\$${cost_2C}$ (1M + 1A)`
+        },
+        {
+          label: '(b)(iii) Estimate the minimum cooling capacity of the air-conditioning system (in $\\text{kW}$) required to maintain $20^\\circ\\text{C}$. (2 marks)',
+          type: 'number',
+          target: Number(cap_kW_2C),
+          tol: 0.15,
+          unit: 'kW',
+          principleOptions: ['P_cool = P_LED(heat) + U A ΔT_max', 'P_cool = U A ΔT_max only', 'P_cool = P_LED only'],
+          correctPrinciple: 'P_cool = P_LED(heat) + U A ΔT_max',
+          modelAnswer: `$P_{\\text{cool}} = (${P_led_2C} \\times 0.60) + [12.5 \\times ${area2C} \\times (32 - 20)] = ${(cap_kW_2C * 1000).toFixed(0)}\\text{ W} = ${cap_kW_2C}\\text{ kW}$ (1M + 1A)`
+        },
+        {
+          label: '(c) Without changing the dimensions and material of the container, suggest ONE modification to reduce energy consumption. (1 mark)',
+          type: 'keyword',
+          placeholder: 'Paint white outside / add insulation / rooftop solar panels or lawn',
+          keywords: ['white', 'insulat', 'solar', 'lawn', 'reflect', 'shade'],
+          modelAnswer: 'Any ONE: Paint the container white outside / Install insulating materials on the roof/walls / Install solar panels or a rooftop lawn. (1A)'
+        }
+      ],
+      hint: 'Remember $1\\text{ kW h} = 3.6 \\times 10^6\\text{ J}$. Peak cooling load occurs during daytime (8:00 a.m.–8:00 p.m.) when both exterior temperature ($32^\\circ\\text{C}$) and LED heating are active.'
+    }
+  ];
+}
+
+// ============================================================================
+// 4. APPLICATION STATE & INTERACTION ENGINE
+// ============================================================================
+let structuredQuestions = buildStructuredQuestions(0);
+let currentFilter = 'all';
+let singleViewMode = false;
+let currentSingleIndex = 0;
+
+// User answers & grading states
+const userMC = {};         // qId -> 'A'|'B'|'C'|'D'
+const gradedMC = {};       // qId -> boolean
+const gradedStruct = {};   // qId -> { earned: number, revealed: boolean }
+const unlockedHints = {};  // qId -> boolean
+
+// Timer state (2 minutes per question pacing timer)
+let timerSeconds = 120;
+let timerRunning = true;
+let timerInterval = null;
+
+// Symbol Keypad Data
+const KEYPAD_TABS = {
+  greek: ['Δ', 'θ', 'λ', 'ω', 'Φ', 'ε₀', 'μ₀', 'ρ', 'π', 'α', 'β⁻', 'γ', 'η', 'σ'],
+  units: ['m s⁻¹', 'm s⁻²', 'J °C⁻¹', 'J kg⁻¹ °C⁻¹', 'W m⁻² K⁻¹', 'N m', 'rad s⁻¹', 'kW h', 'MeV', 'Bq', 'yr⁻¹', 'Ω', 'Wb', 'T'],
+  operators: ['× 10^', '²', '³', '⁻¹', '⁻²', '√', '≈', '≤', '≥', '→', '±', '°C', '°'],
+  nuclear: ['¹⁴₆C', '¹⁴₇N', '⁰₋₁e', '⁴₂He', '¹²C⁺¹', '¹⁴C⁺¹', 'in phase', 'anti-phase', 'transverse', 'longitudinal', 'stationary', 'convection', 'conduction', 'radiation']
+};
+let activeKeypadTab = 'greek';
+let lastFocusedInput = null;
+let keypadMinimized = false;
+
+function getAllQuestions() {
+  const p1A = MC_QUESTIONS.filter(q => q.section === '1A');
+  const p1B = structuredQuestions.filter(q => q.section === '1B');
+  const p2C_mc = MC_QUESTIONS.filter(q => q.section === '2C');
+  const p2C_st = structuredQuestions.filter(q => q.section === '2C');
+  return [...p1A, ...p1B, ...p2C_mc, ...p2C_st];
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast-banner');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(el._hideTimeout);
+  el._hideTimeout = setTimeout(() => el.classList.add('hidden'), 3200);
+}
+
+// ============================================================================
+// 5. RENDERING FUNCTIONS (QUESTIONS, WORKSHEET, KEYPAD, MATH)
+// ============================================================================
+function renderMath(container = document.body) {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(container, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false }
+      ],
+      throwOnError: false
+    });
+  }
+}
+
+function renderTableHTML(table) {
+  if (!table) return '';
+  return `
+    <div class="overflow-x-auto my-3">
+      <table class="min-w-full text-xs border border-slate-300 rounded-lg overflow-hidden">
+        <thead class="bg-slate-100 text-slate-800 font-bold">
+          <tr>${table.headers.map(h => `<th class="px-3 py-2 border border-slate-300 text-center">${h}</th>`).join('')}</tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-slate-200">
+          ${table.rows.map(r => `<tr>${r.map((c, idx) => `<td class="px-3 py-1.5 border border-slate-300 text-center ${idx === 0 ? 'font-bold text-slate-900' : 'text-slate-700'}">${c}</td>`).join('')}</tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function renderMCCard(q) {
+  const selected = userMC[q.id];
+  const isGraded = !!gradedMC[q.id];
+  const hintOpen = !!unlockedHints[q.id];
+  const letters = ['A', 'B', 'C', 'D'];
+  const badgeColor = q.section === '1A' ? 'bg-indigo-100 text-indigo-800' : 'bg-teal-100 text-teal-800';
+  const secLabel = q.section === '1A' ? 'Paper 1A' : 'Paper 2 Sec C';
+
+  return `
+    <article id="card-${q.id}" class="question-card bg-white rounded-2xl p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${badgeColor}">${secLabel} • ${q.num}</span>
+          <span class="text-xs font-semibold text-slate-500">${q.topic}</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600">1 mark</span>
+          <button onclick="toggleHint('${q.id}')" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition">
+            ${hintOpen ? 'Hide Hint' : '💡 Hint'}
+          </button>
+        </div>
+      </div>
+
+      <div class="text-sm text-slate-800 leading-relaxed mb-3">${q.stem}</div>
+      ${renderTableHTML(q.table)}
+      ${q.diagram ? `<div class="diagram-box my-3 p-3 rounded-xl bg-slate-50/70 border border-slate-100">${getDiagramSVG(q.diagram)}</div>` : ''}
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">
+        ${q.options.map((opt, idx) => {
+          const L = letters[idx];
+          let cls = 'mc-option flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 text-xs sm:text-sm';
+          if (selected === L) cls += ' selected';
+          if (isGraded) {
+            cls += ' locked';
+            if (L === q.answer) cls += ' correct';
+            else if (selected === L && L !== q.answer) cls += ' incorrect';
+          }
+          return `
+            <div onclick="selectMCOption('${q.id}', '${L}')" class="${cls}">
+              <span class="w-6 h-6 rounded-full flex items-center justify-center font-extrabold text-xs shrink-0 ${
+                isGraded && L === q.answer ? 'bg-emerald-600 text-white' :
+                isGraded && selected === L ? 'bg-red-600 text-white' :
+                selected === L ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700'
+              }">${L}</span>
+              <span class="pt-0.5 text-slate-800 font-medium">${opt}</span>
+            </div>`;
+        }).join('')}
+      </div>
+
+      <!-- Hint Box -->
+      <div id="hint-${q.id}" class="${hintOpen ? '' : 'hidden'} mt-3 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
+        <strong class="font-bold">💡 Guided Hint:</strong> ${q.hint}
+      </div>
+
+      <!-- Action & Feedback Footer -->
+      <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button onclick="gradeMC('${q.id}')" class="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
+            Check Answer
+          </button>
+          ${isGraded ? `<span class="text-xs font-bold ${selected === q.answer ? 'text-emerald-600' : 'text-red-600'}">
+            ${selected === q.answer ? '✓ Correct (+1)' : `✗ Incorrect (Official Key: ${q.answer})`}
+          </span>` : ''}
+        </div>
+        ${isGraded ? `<span class="text-[11px] font-semibold text-slate-500">HKEAA 2025 Key: <strong>${q.answer}</strong> (${q.stat} correct)</span>` : ''}
+      </div>
+
+      ${isGraded ? `
+        <div class="mt-3 p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs text-slate-800 leading-relaxed">
+          <strong class="text-emerald-900 font-bold">Official Solution &amp; Explanation:</strong><br>${q.explanation}
+        </div>` : ''}
+    </article>`;
+}
+
+function renderStructuredCard(q) {
+  const state = gradedStruct[q.id] || { earned: 0, revealed: false };
+  const hintOpen = !!unlockedHints[q.id];
+  const badgeColor = q.section === '1B' ? 'bg-blue-100 text-blue-800' : 'bg-purple-100 text-purple-800';
+  const secLabel = q.section === '1B' ? 'Paper 1B Conventional' : 'Paper 2 Sec C Structured';
+
+  return `
+    <article id="card-${q.id}" class="question-card bg-white rounded-2xl p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${badgeColor}">${secLabel} • ${q.num}</span>
+          <span class="text-xs font-semibold text-slate-500">${q.topic}</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600">${q.marks} marks</span>
+          <button onclick="toggleHint('${q.id}')" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition">
+            ${hintOpen ? 'Hide Hint' : '💡 Hint'}
+          </button>
+        </div>
+      </div>
+
+      <div class="text-sm text-slate-800 leading-relaxed mb-3">${q.stem}</div>
+      ${q.diagram ? `<div class="diagram-box my-3 p-3 rounded-xl bg-slate-50/70 border border-slate-100">${getDiagramSVG(q.diagram, q.params || {})}</div>` : ''}
+
+      <div class="space-y-4 mt-4">
+        ${q.subparts.map((sp, idx) => {
+          const inputId = `in-${q.id}-${idx}`;
+          const prinId = `prin-${q.id}-${idx}`;
+          return `
+            <div class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/80 space-y-2.5">
+              <div class="text-xs sm:text-sm font-semibold text-slate-900">${sp.label}</div>
+              ${sp.principleOptions ? `
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="font-semibold text-indigo-700">Physics Principle / Formula:</span>
+                  <select id="${prinId}" class="bg-white border border-slate-300 rounded-lg px-2.5 py-1 text-xs font-medium text-slate-800 focus:outline-none focus:border-indigo-500">
+                    <option value="">-- Select key law / formula --</option>
+                    ${sp.principleOptions.map(po => `<option value="${po}">${po}</option>`).join('')}
+                  </select>
+                </div>` : ''}
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="font-semibold text-slate-600">Your Answer:</span>
+                <input
+                  id="${inputId}"
+                  type="text"
+                  onfocus="setLastFocusedInput(this)"
+                  placeholder="${sp.type === 'number' ? 'Enter numerical value' : sp.placeholder}"
+                  class="blank-input text-xs sm:text-sm ${sp.type === 'keyword' ? 'w-full sm:w-96' : 'w-36'}"
+                />
+                ${sp.unit ? `<span class="font-bold text-slate-700">${sp.unit}</span>` : ''}
+                <span id="fb-${q.id}-${idx}" class="text-xs font-bold"></span>
+              </div>
+              ${state.revealed ? `
+                <div class="text-xs p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950">
+                  <strong>HKEAA Marking Scheme:</strong> ${sp.modelAnswer}
+                </div>` : ''}
+            </div>`;
+        }).join('')}
+      </div>
+
+      <!-- Hint Box -->
+      <div id="hint-${q.id}" class="${hintOpen ? '' : 'hidden'} mt-3 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
+        <strong class="font-bold">💡 Guided Hint:</strong> ${q.hint}
+      </div>
+
+      <!-- Action Footer -->
+      <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="gradeStructured('${q.id}')" class="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
+            Check &amp; Score
+          </button>
+          <button onclick="revealStructuredSolution('${q.id}')" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
+            ${state.revealed ? 'Hide Marking Scheme' : 'Show Marking Scheme'}
+          </button>
+        </div>
+        <span id="score-badge-${q.id}" class="text-xs font-bold text-slate-600">
+          Score: ${state.earned} / ${q.marks} marks
+        </span>
+      </div>
+    </article>`;
+}
+
+function renderAllViews() {
+  const container = document.getElementById('questions-container');
+  const wkSection = document.getElementById('printable-worksheet-section');
+  const singleBar = document.getElementById('single-nav-bar');
+
+  const allQs = getAllQuestions();
+  let filtered = allQs;
+  if (currentFilter === '1A') filtered = allQs.filter(q => q.section === '1A');
+  else if (currentFilter === '1B') filtered = allQs.filter(q => q.section === '1B');
+  else if (currentFilter === '2C') filtered = allQs.filter(q => q.section === '2C');
+
+  if (currentFilter === 'worksheet') {
+    container.classList.add('hidden');
+    singleBar.classList.add('hidden');
+    wkSection.classList.remove('hidden');
+    renderWorksheet();
+    return;
+  }
+
+  container.classList.remove('hidden');
+  if (currentFilter === 'all') wkSection.classList.remove('hidden');
+  else wkSection.classList.add('hidden');
+
+  if (singleViewMode) {
+    singleBar.classList.remove('hidden');
+    if (currentSingleIndex >= filtered.length) currentSingleIndex = 0;
+    const select = document.getElementById('single-q-select');
+    select.innerHTML = filtered.map((q, i) => `<option value="${i}" ${i === currentSingleIndex ? 'selected' : ''}>${q.section} ${q.num} — ${q.topic.split('•')[0].trim()}</option>`).join('');
+    document.getElementById('single-q-counter').textContent = `${currentSingleIndex + 1} / ${filtered.length}`;
+    const q = filtered[currentSingleIndex];
+    container.innerHTML = q.options ? renderMCCard(q) : renderStructuredCard(q);
+  } else {
+    singleBar.classList.add('hidden');
+    container.innerHTML = filtered.map(q => q.options ? renderMCCard(q) : renderStructuredCard(q)).join('');
+  }
+
+  if (currentFilter === 'all') renderWorksheet();
+  renderMath(container);
+}
+
+function renderWorksheet() {
+  const wkBody = document.getElementById('worksheet-body');
+  const wkKey = document.getElementById('worksheet-key-content');
+  const p1A = MC_QUESTIONS.filter(q => q.section === '1A');
+  const p1B = structuredQuestions.filter(q => q.section === '1B');
+  const p2C_mc = MC_QUESTIONS.filter(q => q.section === '2C');
+  const p2C_st = structuredQuestions.filter(q => q.section === '2C');
+
+  wkBody.innerHTML = `
+    <div class="space-y-4">
+      <h3 class="text-base font-extrabold text-indigo-900 border-b border-indigo-200 pb-1">Section I: Paper 1A Multiple-Choice Questions (33 marks)</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        ${p1A.map(q => `
+          <div class="p-3 rounded-xl border border-slate-200 text-xs space-y-1.5">
+            <div class="font-bold text-slate-900">${q.num}. <span class="font-normal text-slate-800">${q.stem}</span></div>
+            ${renderTableHTML(q.table)}
+            ${q.diagram ? `<div class="diagram-box my-1">${getDiagramSVG(q.diagram)}</div>` : ''}
+            <div class="grid grid-cols-2 gap-1 pt-1 text-slate-700">
+              <div><strong>A.</strong> ${q.options[0]}</div>
+              <div><strong>B.</strong> ${q.options[1]}</div>
+              <div><strong>C.</strong> ${q.options[2]}</div>
+              <div><strong>D.</strong> ${q.options[3]}</div>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="space-y-4 pt-4">
+      <h3 class="text-base font-extrabold text-blue-900 border-b border-blue-200 pb-1">Section II: Paper 1B Conventional Questions (84 marks)</h3>
+      ${p1B.map(q => `
+        <div class="p-4 rounded-xl border border-slate-200 text-xs space-y-2">
+          <div class="font-bold text-slate-900">${q.num} (${q.marks} marks). <span class="font-normal text-slate-800">${q.stem}</span></div>
+          ${q.diagram ? `<div class="diagram-box my-2">${getDiagramSVG(q.diagram, q.params || {})}</div>` : ''}
+          <div class="space-y-2 pl-2 border-l-2 border-slate-200">
+            ${q.subparts.map(sp => `
+              <div>
+                <div class="font-medium text-slate-800">${sp.label}</div>
+                <div class="h-6 border-b border-dashed border-slate-300 mt-1"></div>
+              </div>`).join('')}
+          </div>
+        </div>`).join('')}
+    </div>
+
+    <div class="space-y-4 pt-4">
+      <h3 class="text-base font-extrabold text-purple-900 border-b border-purple-200 pb-1">Section III: Paper 2 Section C — Energy and Use of Energy (18 marks)</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        ${p2C_mc.map(q => `
+          <div class="p-3 rounded-xl border border-slate-200 text-xs space-y-1.5">
+            <div class="font-bold text-slate-900">${q.num}. <span class="font-normal text-slate-800">${q.stem}</span></div>
+            ${renderTableHTML(q.table)}
+            ${q.diagram ? `<div class="diagram-box my-1">${getDiagramSVG(q.diagram)}</div>` : ''}
+            <div class="grid grid-cols-2 gap-1 pt-1 text-slate-700">
+              <div><strong>A.</strong> ${q.options[0]}</div>
+              <div><strong>B.</strong> ${q.options[1]}</div>
+              <div><strong>C.</strong> ${q.options[2]}</div>
+              <div><strong>D.</strong> ${q.options[3]}</div>
+            </div>
+          </div>`).join('')}
+      </div>
+      ${p2C_st.map(q => `
+        <div class="p-4 rounded-xl border border-slate-200 text-xs space-y-2">
+          <div class="font-bold text-slate-900">${q.num} (${q.marks} marks). <span class="font-normal text-slate-800">${q.stem}</span></div>
+          ${q.diagram ? `<div class="diagram-box my-2">${getDiagramSVG(q.diagram, q.params || {})}</div>` : ''}
+          <div class="space-y-2 pl-2 border-l-2 border-slate-200">
+            ${q.subparts.map(sp => `
+              <div>
+                <div class="font-medium text-slate-800">${sp.label}</div>
+                <div class="h-6 border-b border-dashed border-slate-300 mt-1"></div>
+              </div>`).join('')}
+          </div>
+        </div>`).join('')}
+    </div>
+  `;
+
+  wkKey.innerHTML = `
+    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+      <h4 class="font-bold text-slate-900 mb-2">1. Paper 1A Multiple-Choice Official Keys (Q1–Q33)</h4>
+      <div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-11 gap-1.5 font-mono text-[11px]">
+        ${p1A.map(q => `<div class="px-2 py-1 bg-white border border-slate-200 rounded text-center"><strong>${q.num.replace('*','')}:</strong> ${q.answer}</div>`).join('')}
+      </div>
+    </div>
+
+    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+      <h4 class="font-bold text-slate-900">2. Paper 1B Conventional Marking Guide (Q1–Q12)</h4>
+      ${p1B.map(q => `
+        <div class="border-b border-slate-200 pb-2 last:border-b-0">
+          <strong class="text-indigo-800">${q.num} (${q.marks}M):</strong>
+          <ul class="list-disc pl-5 mt-1 space-y-0.5 text-slate-700">
+            ${q.subparts.map(sp => `<li><span class="font-semibold">${sp.label.split('(')[1] ? '(' + sp.label.split('(')[1].split(')')[0] + ')' : ''}</span> ${sp.modelAnswer}</li>`).join('')}
+          </ul>
+        </div>`).join('')}
+    </div>
+
+    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+      <h4 class="font-bold text-slate-900">3. Paper 2 Section C — Energy and Use of Energy Answer Key</h4>
+      <div class="grid grid-cols-4 sm:grid-cols-8 gap-1.5 font-mono text-[11px] mb-2">
+        ${p2C_mc.map(q => `<div class="px-2 py-1 bg-white border border-slate-200 rounded text-center"><strong>${q.num}:</strong> ${q.answer}</div>`).join('')}
+      </div>
+      ${p2C_st.map(q => `
+        <div>
+          <strong class="text-purple-800">${q.num} (${q.marks}M):</strong>
+          <ul class="list-disc pl-5 mt-1 space-y-0.5 text-slate-700">
+            ${q.subparts.map(sp => `<li>${sp.modelAnswer}</li>`).join('')}
+          </ul>
+        </div>`).join('')}
+    </div>
+  `;
+
+  renderMath(document.getElementById('printable-worksheet-section'));
+}
+
+// ============================================================================
+// 6. GRADING, SCORE TRACKING, TIMER & KEYPAD HANDLERS
+// ============================================================================
+function selectMCOption(qId, letter) {
+  if (gradedMC[qId]) return;
+  userMC[qId] = letter;
+  renderAllViews();
+}
+
+function gradeMC(qId) {
+  const q = MC_QUESTIONS.find(x => x.id === qId);
+  if (!q) return;
+  if (!userMC[qId]) {
+    showToast('Please select an option (A, B, C, or D) first.');
+    return;
+  }
+  gradedMC[qId] = true;
+  updateTotalScore();
+  renderAllViews();
+}
+
+function parseNumericInput(raw) {
+  if (!raw) return NaN;
+  const cleaned = raw.replace(/×\s*10\^/gi, 'e').replace(/\*/g, '').replace(/,/g, '').trim();
+  const match = cleaned.match(/[+-]?\d+(\.\d+)?(e[+-]?\d+)?/i);
+  return match ? parseFloat(match[0]) : NaN;
+}
+
+function gradeStructured(qId) {
+  const q = structuredQuestions.find(x => x.id === qId);
+  if (!q) return;
+
+  let earnedMarks = 0;
+  const markPerSubpart = q.marks / q.subparts.length;
+
+  q.subparts.forEach((sp, idx) => {
+    const inputEl = document.getElementById(`in-${q.id}-${idx}`);
+    const prinEl = document.getElementById(`prin-${q.id}-${idx}`);
+    const fbEl = document.getElementById(`fb-${q.id}-${idx}`);
+    if (!inputEl) return;
+
+    const val = inputEl.value.trim();
+    let isCorrect = false;
+
+    if (sp.type === 'number') {
+      const numVal = parseNumericInput(val);
+      if (!isNaN(numVal) && Math.abs(numVal - sp.target) <= sp.tol) {
+        isCorrect = true;
+      }
+    } else {
+      const lower = val.toLowerCase();
+      if (lower.length >= 2 && sp.keywords.some(kw => lower.includes(kw.toLowerCase()))) {
+        isCorrect = true;
+      }
+    }
+
+    inputEl.classList.remove('correct-field', 'wrong-field');
+    if (isCorrect) {
+      inputEl.classList.add('correct-field');
+      earnedMarks += markPerSubpart;
+      if (fbEl) fbEl.innerHTML = `<span class="text-emerald-600">✓ Correct</span>`;
+    } else {
+      inputEl.classList.add('wrong-field');
+      if (fbEl) fbEl.innerHTML = `<span class="text-red-600">✗ Check marking scheme</span>`;
+    }
+
+    if (prinEl && sp.correctPrinciple) {
+      if (prinEl.value === sp.correctPrinciple) {
+        prinEl.classList.add('border-emerald-500', 'bg-emerald-50');
+      } else if (prinEl.value) {
+        prinEl.classList.add('border-red-400', 'bg-red-50');
+      }
+    }
+  });
+
+  const roundedMarks = Math.round(earnedMarks * 2) / 2;
+  gradedStruct[q.id] = { earned: roundedMarks, revealed: true };
+  updateTotalScore();
+
+  const badge = document.getElementById(`score-badge-${q.id}`);
+  if (badge) badge.textContent = `Score: ${roundedMarks} / ${q.marks} marks`;
+  showToast(`${q.section} ${q.num} graded: ${roundedMarks} / ${q.marks} marks`);
+}
+
+function revealStructuredSolution(qId) {
+  const cur = gradedStruct[qId] || { earned: 0, revealed: false };
+  gradedStruct[qId] = { ...cur, revealed: !cur.revealed };
+  renderAllViews();
+}
+
+function toggleHint(qId) {
+  unlockedHints[qId] = !unlockedHints[qId];
+  const el = document.getElementById(`hint-${qId}`);
+  if (el) el.classList.toggle('hidden');
+}
+
+function updateTotalScore() {
+  let total = 0;
+  MC_QUESTIONS.forEach(q => {
+    if (gradedMC[q.id] && userMC[q.id] === q.answer) total += 1;
+  });
+  structuredQuestions.forEach(q => {
+    if (gradedStruct[q.id]) total += gradedStruct[q.id].earned;
+  });
+
+  document.getElementById('current-score').textContent = total;
+  const bestKey = 'hkdse_2025_phy_complete_highscore';
+  const prevBest = parseFloat(localStorage.getItem(bestKey) || '0');
+  if (total > prevBest) {
+    localStorage.setItem(bestKey, String(total));
+    document.getElementById('best-score').textContent = total;
+  } else {
+    document.getElementById('best-score').textContent = prevBest;
+  }
+}
+
+// Timer Logic (auto-unlocks hints at 01:00)
+function startTimerLoop() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (!timerRunning) return;
+    if (timerSeconds > 0) {
+      timerSeconds--;
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${m}:${s}`;
+
+      if (timerSeconds === 60) {
+        const allQs = getAllQuestions();
+        const targetQ = singleViewMode ? allQs[currentSingleIndex] : allQs[0];
+        if (targetQ && !unlockedHints[targetQ.id]) {
+          unlockedHints[targetQ.id] = true;
+          const hintBox = document.getElementById(`hint-${targetQ.id}`);
+          if (hintBox) hintBox.classList.remove('hidden');
+        }
+        showToast('⏱ 01:00 reached — Guided hints auto-unlocked!');
+      }
+    }
+  }, 1000);
+}
+
+function toggleTimer() {
+  timerRunning = !timerRunning;
+  document.getElementById('timer-toggle-btn').textContent = timerRunning ? 'Pause' : 'Resume';
+}
+
+function resetTimer() {
+  timerSeconds = 120;
+  document.getElementById('timer-display').textContent = '02:00';
+}
+
+// Navigation, Filtering, Randomization & Printing
+function setSectionFilter(sec) {
+  currentFilter = sec;
+  currentSingleIndex = 0;
+  document.querySelectorAll('.sec-tab').forEach(btn => {
+    btn.className = 'sec-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap transition';
+  });
+  const activeTab = document.getElementById(`tab-${sec}`);
+  if (activeTab) {
+    activeTab.className = 'sec-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white whitespace-nowrap transition';
+  }
+  renderAllViews();
+}
+
+function toggleViewMode() {
+  singleViewMode = !singleViewMode;
+  document.getElementById('view-mode-btn').textContent = singleViewMode ? 'All Qs View' : 'Single Q View';
+  resetTimer();
+  renderAllViews();
+}
+
+function stepSingleQuestion(delta) {
+  const allQs = getAllQuestions();
+  let filtered = allQs;
+  if (currentFilter === '1A') filtered = allQs.filter(q => q.section === '1A');
+  else if (currentFilter === '1B') filtered = allQs.filter(q => q.section === '1B');
+  else if (currentFilter === '2C') filtered = allQs.filter(q => q.section === '2C');
+
+  currentSingleIndex = (currentSingleIndex + delta + filtered.length) % filtered.length;
+  resetTimer();
+  renderAllViews();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function jumpToSingleQuestion(idx) {
+  currentSingleIndex = parseInt(idx, 10) || 0;
+  resetTimer();
+  renderAllViews();
+}
+
+function randomizePaper() {
+  paramSeed++;
+  structuredQuestions = buildStructuredQuestions(paramSeed);
+  Object.keys(userMC).forEach(k => delete userMC[k]);
+  Object.keys(gradedMC).forEach(k => delete gradedMC[k]);
+  Object.keys(gradedStruct).forEach(k => delete gradedStruct[k]);
+  updateTotalScore();
+  resetTimer();
+  renderAllViews();
+  showToast(`↻ Paper reset with randomized numerical parameters (Variant #${paramSeed})!`);
+}
+
+function openPrintWorksheet() {
+  setSectionFilter('worksheet');
+  setTimeout(() => window.print(), 300);
+}
+
+function toggleWorksheetKey() {
+  const content = document.getElementById('worksheet-key-content');
+  const btn = document.getElementById('toggle-wk-key-btn');
+  const hidden = content.classList.toggle('hidden');
+  btn.textContent = hidden ? 'Show Answer Key' : 'Hide Answer Key';
+}
+
+// Symbol Keypad Logic
+function setLastFocusedInput(el) {
+  lastFocusedInput = el;
+  const ind = document.getElementById('active-field-indicator');
+  if (ind) ind.textContent = `Active box: ${el.id}`;
+}
+
+function switchKeypadTab(tab) {
+  activeKeypadTab = tab;
+  document.querySelectorAll('.kp-tab').forEach(btn => {
+    btn.className = 'kp-tab px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+  });
+  const activeBtn = document.getElementById(`kp-tab-${tab}`);
+  if (activeBtn) activeBtn.className = 'kp-tab px-2.5 py-1 rounded-md text-xs font-bold bg-indigo-600 text-white';
+  renderKeypadButtons();
+}
+
+function renderKeypadButtons() {
+  const grid = document.getElementById('keypad-buttons-grid');
+  if (!grid) return;
+  const syms = KEYPAD_TABS[activeKeypadTab] || [];
+  grid.innerHTML = syms.map(sym => `
+    <button type="button" onmousedown="event.preventDefault(); insertSymbol('${sym}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-800 border border-slate-200 text-xs font-bold text-slate-800 transition">
+      ${sym}
+    </button>`).join('');
+}
+
+function insertSymbol(sym) {
+  const target = lastFocusedInput || document.querySelector('.blank-input');
+  if (!target) {
+    showToast('Click inside a Paper 1B or 2C answer input box first.');
+    return;
+  }
+  const start = target.selectionStart || target.value.length;
+  const end = target.selectionEnd || target.value.length;
+  target.value = target.value.slice(0, start) + sym + target.value.slice(end);
+  target.focus();
+  target.setSelectionRange(start + sym.length, start + sym.length);
+}
+
+function toggleKeypadMinimize() {
+  keypadMinimized = !keypadMinimized;
+  const grid = document.getElementById('keypad-buttons-grid');
+  const btn = document.getElementById('kp-min-btn');
+  grid.classList.toggle('hidden', keypadMinimized);
+  btn.textContent = keypadMinimized ? 'Expand ▲' : 'Minimize ▼';
+}
+
+// ============================================================================
+// 7. INITIALIZE ON PAGE LOAD
+// ============================================================================
+window.onload = function () {
+  const bestKey = 'hkdse_2025_phy_complete_highscore';
+  document.getElementById('best-score').textContent = localStorage.getItem(bestKey) || '0';
+  renderKeypadButtons();
+  renderAllViews();
+  startTimerLoop();
+};
+</script>
+</body>
+</html>
